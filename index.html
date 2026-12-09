@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Révisions BTS — Réglementation touristique</title>
+<meta name="description" content="Application de révision — Élaboration d'une prestation touristique, 1re année de BTS.">
+<meta name="claude:search" content="Application de révision de réglementation touristique pour des étudiants de première année de BTS Tourisme. Six chapitres classés par thème, chacun avec cours illustré, cas pratique corrigé, QCM noté, vrai ou faux et flashcards. Progression enregistrée sur l'appareil, interface pensée pour le téléphone. Ressemble à une application mobile de quiz et de fiches de révision.">
+<meta name="theme-color" content="#16697A">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Révisions BTS">
+<style>
+:root{
+  --ivoire:#FDF7EE;
+  --ivoire-2:#F7EEE1;
+  --carte:#FFFFFF;
+  --encre:#243037;
+  --encre-doux:#5C6B74;
+  --orange:#E8762C;
+  --canard:#16697A;
+  --prune:#8A5A8C;
+  --juste:#2f9e44;
+  --faux:#d62828;
+  --trait:#E6D9C6;
+  --r:18px;
+  --theme:#16697A;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+body{
+  background:var(--ivoire);
+  color:var(--encre);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px;line-height:1.55;
+  padding-bottom:28px;
+  padding-left:env(safe-area-inset-left);
+  padding-right:env(safe-area-inset-right);
+}
+img,svg{max-width:100%}
+h1,h2,h3{line-height:1.25;margin:0 0 8px}
+h1{font-size:1.35rem}
+h2{font-size:1.1rem}
+h3{font-size:1rem}
+p{margin:0 0 10px}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px}
+
+/* ---------- en-tête ---------- */
+header.appbar{
+  background:var(--canard);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 0 18px;
+  border-radius:0 0 26px 26px;box-shadow:0 2px 10px rgba(36,48,55,.12);
+}
+header.appbar .matiere{font-size:1.15rem;font-weight:700;margin:0}
+header.appbar .niveau{font-size:.85rem;opacity:.9;margin:2px 0 0}
+.barre-prog{margin-top:14px;background:rgba(255,255,255,.25);border-radius:999px;height:12px;overflow:hidden}
+.barre-prog span{display:block;height:100%;background:var(--orange);border-radius:999px;transition:width .35s ease}
+.prog-txt{font-size:.8rem;margin-top:6px;opacity:.95}
+
+/* ---------- accueil ---------- */
+.theme-bloc{margin-top:22px}
+.theme-titre{display:flex;align-items:center;gap:9px;font-size:.78rem;font-weight:700;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--encre-doux);margin-bottom:10px}
+.theme-pastille{width:14px;height:14px;border-radius:5px;flex:0 0 auto}
+.carte-chap{
+  display:block;width:100%;text-align:left;border:1px solid var(--trait);
+  background:var(--carte);border-radius:var(--r);padding:14px;margin-bottom:12px;
+  box-shadow:0 1px 4px rgba(36,48,55,.05);cursor:pointer;font:inherit;color:inherit;
+  border-left:6px solid var(--theme);
+}
+.carte-chap:active{transform:scale(.99)}
+.carte-chap .haut{display:flex;align-items:flex-start;gap:12px}
+.carte-chap .ico{flex:0 0 46px;width:46px;height:46px}
+.carte-chap .num{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--theme)}
+.carte-chap .tit{font-size:1.02rem;font-weight:700;margin:1px 0 3px}
+.carte-chap .sous{font-size:.85rem;color:var(--encre-doux);margin:0}
+.etat{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:.78rem;
+  background:var(--ivoire-2);border-radius:999px;padding:4px 10px;color:var(--encre-doux)}
+.etat.ok{background:#e7f6ea;color:#1c6b2b;font-weight:600}
+.pastilles{display:flex;gap:5px;margin-left:auto}
+.pastille{width:9px;height:9px;border-radius:50%;background:#dfd3c2}
+.pastille.on{background:var(--juste)}
+
+/* ---------- onglets ---------- */
+.sous-barre{position:sticky;top:0;z-index:20;background:var(--ivoire);
+  border-bottom:1px solid var(--trait);padding-top:8px}
+.ligne-retour{display:flex;align-items:center;gap:10px;padding:0 14px 8px}
+.nav-btn{
+  border:1px solid var(--trait);background:var(--carte);color:var(--encre);
+  border-radius:999px;padding:9px 14px;font:inherit;font-size:.86rem;cursor:pointer;
+  min-height:40px;display:inline-flex;align-items:center;gap:6px;
+}
+.chap-mini{font-size:.82rem;color:var(--encre-doux);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.onglets{display:flex;gap:8px;overflow-x:auto;padding:2px 14px 10px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.onglets::-webkit-scrollbar{display:none}
+.tab-btn{
+  flex:0 0 auto;border:1px solid var(--trait);background:var(--carte);color:var(--encre-doux);
+  border-radius:999px;padding:10px 16px;font:inherit;font-size:.9rem;font-weight:600;
+  cursor:pointer;min-height:44px;
+}
+.tab-btn[aria-selected="true"]{background:var(--theme);border-color:var(--theme);color:#fff}
+
+/* ---------- contenu ---------- */
+.panneau{padding-top:16px}
+.bloc{background:var(--carte);border:1px solid var(--trait);border-radius:var(--r);
+  padding:14px;margin-bottom:14px;box-shadow:0 1px 4px rgba(36,48,55,.05)}
+.bloc h2{color:var(--theme)}
+.intro{background:var(--ivoire-2);border-radius:var(--r);padding:13px 14px;margin-bottom:14px;
+  border-left:5px solid var(--theme);font-size:.95rem}
+.illus{margin:4px 0 12px;text-align:center}
+.illus svg{width:100%;height:auto;max-width:330px}
+.illus svg text{font-family:inherit}
+.legende{font-size:.76rem;color:var(--encre-doux);margin:2px 0 0;font-style:italic}
+ul.points{margin:0;padding-left:20px}
+ul.points li{margin-bottom:6px}
+.cadre-formule{border:2px dashed var(--orange);border-radius:14px;padding:12px;
+  background:#fff6ee;margin:10px 0;font-size:.95rem}
+.cadre-formule .cf-titre{font-weight:700;color:var(--orange);font-size:.8rem;
+  letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.tab-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--trait);
+  border-radius:12px;margin:10px 0}
+table{border-collapse:collapse;width:100%;min-width:300px;font-size:.84rem}
+th,td{border-bottom:1px solid var(--trait);padding:8px 9px;text-align:left;vertical-align:top}
+th{background:var(--ivoire-2);font-weight:700;font-size:.8rem}
+tr:last-child td{border-bottom:none}
+.retenir{background:#e9f2f4;border:1px solid #c6dde2;border-radius:var(--r);padding:14px}
+.retenir h3{color:var(--canard);display:flex;align-items:center;gap:8px}
+.retenir ol{margin:8px 0 0;padding-left:20px}
+.retenir li{margin-bottom:7px}
+
+/* ---------- cas BAC ---------- */
+.doc-bloc{border:1px solid var(--trait);border-radius:14px;overflow:hidden;margin-bottom:12px}
+.doc-titre{background:var(--ivoire-2);padding:8px 12px;font-size:.82rem;font-weight:700;
+  letter-spacing:.04em;text-transform:uppercase;color:var(--encre-doux)}
+.doc-corps{padding:12px}
+.q-cas{border-top:1px dashed var(--trait);padding-top:12px;margin-top:12px}
+.q-cas:first-of-type{border-top:none}
+.q-num{font-weight:700;color:var(--theme)}
+.bareme{float:right;background:var(--ivoire-2);border-radius:999px;padding:2px 9px;
+  font-size:.76rem;color:var(--encre-doux);font-weight:600}
+.corr-btn{width:100%;margin-top:9px;border:none;background:var(--orange);color:#fff;
+  border-radius:12px;padding:12px;font:inherit;font-weight:700;cursor:pointer;min-height:46px}
+.corr{display:none;margin-top:10px;background:#fff6ee;border:1px solid #f3d6bb;
+  border-radius:12px;padding:12px;font-size:.92rem}
+.corr.ouverte{display:block}
+
+/* ---------- QCM / Vrai-Faux ---------- */
+.q-bloc{background:var(--carte);border:1px solid var(--trait);border-radius:var(--r);
+  padding:14px;margin-bottom:14px}
+.q-entete{font-size:.76rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--theme);margin-bottom:5px}
+.q-texte{font-weight:600;margin-bottom:11px}
+.rep-btn{
+  display:block;width:100%;text-align:left;border:1.5px solid var(--trait);
+  background:var(--carte);color:var(--encre);border-radius:14px;padding:13px 14px;
+  margin-bottom:9px;font:inherit;font-size:.95rem;cursor:pointer;min-height:50px;
+}
+.rep-btn:last-of-type{margin-bottom:0}
+.rep-btn .lettre{display:inline-block;min-width:22px;font-weight:700;color:var(--encre-doux)}
+.rep-btn.bonne{border-color:#2f9e44;background:#e8f6ec;color:#1b5e26;font-weight:600}
+.rep-btn.bonne .lettre{color:#2f9e44}
+.rep-btn.mauvaise{border-color:#d62828;background:#fdeaea;color:#8c1414;font-weight:600}
+.rep-btn.mauvaise .lettre{color:#d62828}
+.rep-btn[disabled]{cursor:default;opacity:1}
+.expl{display:none;margin-top:11px;background:var(--ivoire-2);border-radius:12px;
+  padding:11px;font-size:.9rem}
+.expl.ouverte{display:block}
+.expl b.ok{color:#2f9e44}
+.expl b.ko{color:#d62828}
+.vf-ligne{display:flex;gap:9px}
+.vf-ligne .rep-btn{text-align:center;margin-bottom:0}
+.score-bloc{background:var(--canard);color:#fff;border-radius:var(--r);padding:16px;text-align:center}
+.score-bloc .chiffre{font-size:2rem;font-weight:800;display:block}
+.score-bloc .msg{font-size:.9rem;opacity:.95}
+.score-bloc .nav-btn{margin-top:12px;background:#fff;border-color:#fff}
+
+/* ---------- flashcards ---------- */
+.flash-grille{display:grid;grid-template-columns:1fr;gap:12px}
+.flash{
+  position:relative;border:none;background:none;padding:0;font:inherit;cursor:pointer;
+  min-height:150px;perspective:900px;
+}
+.flash-in{display:block;position:relative;width:100%;height:150px;transition:transform .5s;
+  transform-style:preserve-3d}
+.flash.retournee .flash-in{transform:rotateY(180deg)}
+.flash-face{position:absolute;inset:0;border-radius:var(--r);padding:14px;display:flex;
+  flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--trait)}
+.flash-av{background:var(--theme);color:#fff}
+.flash-av .mot{font-weight:700;font-size:1.02rem}
+.flash-av .aide{font-size:.72rem;opacity:.85;margin-top:8px;text-transform:uppercase;letter-spacing:.07em}
+.flash-ar{background:var(--carte);color:var(--encre);transform:rotateY(180deg);
+  font-size:.88rem;overflow:auto}
+
+/* ---------- divers ---------- */
+.aide-install{background:var(--carte);border:1px dashed var(--canard);border-radius:var(--r);
+  padding:14px;margin-top:22px;font-size:.88rem}
+.aide-install h3{color:var(--canard)}
+.aide-install p{margin-bottom:6px}
+.pied{text-align:center;font-size:.78rem;color:var(--encre-doux);padding:26px 14px 10px}
+.raz{background:none;border:none;color:var(--encre-doux);text-decoration:underline;
+  font:inherit;font-size:.78rem;cursor:pointer;padding:8px}
+.cache{display:none}
+@media (min-width:560px){
+  .flash-grille{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<header class="appbar">
+  <div class="wrap">
+    <p class="matiere">Élaboration d'une prestation touristique</p>
+    <p class="niveau">1<sup>re</sup> année de BTS Tourisme · Révisions</p>
+    <div class="barre-prog" role="progressbar" aria-label="Progression"><span id="jauge" style="width:0%"></span></div>
+    <p class="prog-txt" id="progTxt">0 chapitre validé sur 0</p>
+  </div>
+</header>
+<main id="app" class="wrap"></main>
+<footer class="pied">
+  <div>Révisions BTS · Lycée Alexandre Dumas · Illkirch</div>
+  <button class="raz nav-btn" id="razBtn" style="margin-top:10px">Effacer ma progression</button>
+</footer>
+<script>
+/* ============================================================
+   DONNÉES — un chapitre = un objet. Pour ajouter un chapitre,
+   il suffit d'ajouter son objet dans le tableau CHAPITRES.
+   ============================================================ */
+
+var THEMES = [
+  { id: "A", nom: "Le cadre juridique du tourisme", couleur: "#16697A" },
+  { id: "B", nom: "Qualifier et vendre un produit touristique", couleur: "#E8762C" },
+  { id: "C", nom: "Accéder à la profession et sécuriser le client", couleur: "#8A5A8C" }
+];
+
+/* Icônes de carte (48 x 48) */
+var ICO = {
+  livre: `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="30" rx="5" fill="var(--theme)" opacity=".12"/><path d="M24 14v22" stroke="var(--theme)" stroke-width="2"/><path d="M10 14h12v22H10zM26 14h12v22H26z" fill="none" stroke="var(--theme)" stroke-width="2" stroke-linejoin="round"/></svg>`,
+  panier: `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="16" width="32" height="24" rx="5" fill="var(--theme)" opacity=".12"/><path d="M9 18h30l-3 20H12z" fill="none" stroke="var(--theme)" stroke-width="2" stroke-linejoin="round"/><path d="M18 18v-4a6 6 0 0 1 12 0v4" fill="none" stroke="var(--theme)" stroke-width="2"/></svg>`,
+  puzzle: `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="7" fill="var(--theme)" opacity=".12"/><path d="M12 12h11v5a3 3 0 1 0 6 0v-5h7v11h-5a3 3 0 1 0 0 6h5v7H24v-5a3 3 0 1 0-6 0v5h-6z" fill="none" stroke="var(--theme)" stroke-width="2" stroke-linejoin="round"/></svg>`,
+  bouclier: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 7l14 5v12c0 9-6 14-14 17-8-3-14-8-14-17V12z" fill="var(--theme)" opacity=".12"/><path d="M24 7l14 5v12c0 9-6 14-14 17-8-3-14-8-14-17V12z" fill="none" stroke="var(--theme)" stroke-width="2" stroke-linejoin="round"/><path d="M17 24l5 5 9-10" fill="none" stroke="var(--theme)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  tampon: `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="30" width="32" height="9" rx="4" fill="var(--theme)" opacity=".12"/><rect x="8" y="30" width="32" height="9" rx="4" fill="none" stroke="var(--theme)" stroke-width="2"/><path d="M18 30v-5a6 6 0 0 1 2-4 5 5 0 1 1 8 0 6 6 0 0 1 2 4v5" fill="none" stroke="var(--theme)" stroke-width="2" stroke-linejoin="round"/></svg>`,
+  coffre: `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="10" width="32" height="28" rx="5" fill="var(--theme)" opacity=".12"/><rect x="8" y="10" width="32" height="28" rx="5" fill="none" stroke="var(--theme)" stroke-width="2"/><circle cx="24" cy="24" r="7" fill="none" stroke="var(--theme)" stroke-width="2"/><path d="M24 20v8M20.5 24h7" stroke="var(--theme)" stroke-width="2" stroke-linecap="round"/></svg>`
+};
+
+/* ------------------------------------------------------------
+   CHAPITRES
+   ------------------------------------------------------------ */
+var CHAPITRES = [
+
+/* ====================== CHAPITRE 1 ====================== */
+{
+  id: "ch1",
+  theme: "A",
+  ico: "livre",
+  titre: "Le Code du tourisme : structure et portée",
+  sous: "Quatre livres, un seul recueil de règles pour tout le secteur.",
+  cours: {
+    intro: `Le tourisme s'est développé très vite et ses règles se sont dispersées dans des textes très différents. Pour y voir clair, les lois et règlements du secteur ont été regroupés en 2006 dans un recueil unique. Ce recueil est organisé par grands thèmes, en quatre livres.`,
+    sections: [
+      {
+        titre: "1. Les quatre livres",
+        svg: `<svg viewBox="0 0 300 170" role="img" aria-label="Les quatre livres du Code du tourisme">
+<rect x="4" y="6" width="292" height="158" rx="14" fill="var(--theme)" opacity=".07"/>
+<g font-size="10" fill="#243037">
+<rect x="16" y="20" width="126" height="60" rx="10" fill="#fff" stroke="var(--theme)" stroke-width="1.6"/>
+<text x="26" y="38" font-weight="700" fill="var(--theme)">LIVRE 1</text>
+<text x="26" y="54">Organisation</text><text x="26" y="68">générale</text>
+<rect x="158" y="20" width="126" height="60" rx="10" fill="#fff" stroke="var(--theme)" stroke-width="1.6"/>
+<text x="168" y="38" font-weight="700" fill="var(--theme)">LIVRE 2</text>
+<text x="168" y="54">Activités et</text><text x="168" y="68">professions</text>
+<rect x="16" y="92" width="126" height="60" rx="10" fill="#fff" stroke="var(--theme)" stroke-width="1.6"/>
+<text x="26" y="110" font-weight="700" fill="var(--theme)">LIVRE 3</text>
+<text x="26" y="126">Équipements et</text><text x="26" y="140">aménagements</text>
+<rect x="158" y="92" width="126" height="60" rx="10" fill="#fff" stroke="var(--theme)" stroke-width="1.6"/>
+<text x="168" y="110" font-weight="700" fill="var(--theme)">LIVRE 4</text>
+<text x="168" y="126">Financement</text><text x="168" y="140">et fiscalité</text>
+</g></svg>`,
+        legende: "Chaque livre répond à une famille de questions différente.",
+        html: `<div class="tab-wrap"><table>
+<tr><th>Livre</th><th>Ce que l'on y cherche</th></tr>
+<tr><td><b>1</b> Organisation générale</td><td>Principes généraux, rôle de l'État, des collectivités, des offices de tourisme et d'Atout France ; classement des offices, des communes touristiques et des stations classées</td></tr>
+<tr><td><b>2</b> Activités et professions</td><td>Régime de la vente de voyages et de séjours ; conditions pour guider dans les musées et monuments (guide-conférencier)</td></tr>
+<tr><td><b>3</b> Équipements et aménagements</td><td>Types d'hébergements touristiques et leur classement ; règles d'aménagement des activités touristiques sur les territoires</td></tr>
+<tr><td><b>4</b> Financement et fiscalité</td><td>Chèques-vacances et ANCV ; application des règles fiscales aux acteurs du tourisme</td></tr>
+</table></div>
+<ul class="points">
+<li>Un même professionnel peut relever de plusieurs livres à la fois.</li>
+<li>La codification ne crée pas de règles nouvelles : elle les rassemble et les classe.</li>
+</ul>`
+      },
+      {
+        titre: "2. Les acteurs soumis au code",
+        svg: `<svg viewBox="0 0 300 170" role="img" aria-label="Trois familles d'acteurs">
+<g font-size="9.5" fill="#243037" text-anchor="middle">
+<rect x="8" y="24" width="88" height="124" rx="12" fill="#fff" stroke="var(--theme)" stroke-width="1.6"/>
+<circle cx="52" cy="52" r="14" fill="var(--theme)" opacity=".16"/>
+<path d="M44 58v-9h16v9zM48 49v-4h8v4" fill="none" stroke="var(--theme)" stroke-width="1.6"/>
+<text x="52" y="86" font-weight="700" fill="var(--theme)">Commerciaux</text>
+<text x="52" y="102">agences, TO,</text><text x="52" y="115">hébergeurs,</text><text x="52" y="128">transporteurs,</text><text x="52" y="141">coffrets cadeaux</text>
+<rect x="106" y="24" width="88" height="124" rx="12" fill="#fff" stroke="var(--theme)" stroke-width="1.6"/>
+<circle cx="150" cy="52" r="14" fill="var(--theme)" opacity=".16"/>
+<path d="M140 59h20M142 59v-8M150 59v-8M158 59v-8M138 51l12-7 12 7" fill="none" stroke="var(--theme)" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="150" y="86" font-weight="700" fill="var(--theme)">Institutionnels</text>
+<text x="150" y="102">État, régions,</text><text x="150" y="115">départements,</text><text x="150" y="128">offices de tourisme,</text><text x="150" y="141">Atout France</text>
+<rect x="204" y="24" width="88" height="124" rx="12" fill="#fff" stroke="var(--theme)" stroke-width="1.6"/>
+<circle cx="248" cy="52" r="14" fill="var(--theme)" opacity=".16"/>
+<path d="M241 57a7 7 0 0 1 14 0M244 48a4 4 0 1 1 8 0 4 4 0 0 1-8 0" fill="none" stroke="var(--theme)" stroke-width="1.6"/>
+<text x="248" y="86" font-weight="700" fill="var(--theme)">Associatifs</text>
+<text x="248" y="102">associations du</text><text x="248" y="115">tourisme social,</text><text x="248" y="128">responsable</text><text x="248" y="141">et solidaire</text>
+</g></svg>`,
+        legende: "Le code encadre aussi bien un voyagiste qu'un office de tourisme.",
+        html: `<ul class="points">
+<li><b>Acteurs commerciaux</b> : ils vendent une prestation touristique (agences de voyages, tour-opérateurs, hébergeurs, transporteurs, vendeurs de bons et de coffrets cadeaux).</li>
+<li><b>Acteurs institutionnels</b> : ils organisent et promeuvent le tourisme sur un territoire (État, comités régionaux et départementaux, offices de tourisme, Atout France).</li>
+<li><b>Acteurs associatifs</b> : ils rendent le départ possible pour tous, dans une logique de tourisme social et solidaire.</li>
+</ul>`
+      },
+      {
+        titre: "3. Méthode : retrouver la bonne règle",
+        svg: `<svg viewBox="0 0 300 150" role="img" aria-label="Méthode pour trouver le bon livre">
+<g font-size="10" fill="#243037">
+<rect x="10" y="14" width="280" height="30" rx="9" fill="#fff" stroke="var(--theme)" stroke-width="1.5"/>
+<text x="22" y="33">Question posée dans le dossier</text>
+<path d="M150 44v14" stroke="var(--theme)" stroke-width="2"/><path d="M146 56l4 6 4-6z" fill="var(--theme)"/>
+<rect x="10" y="62" width="135" height="34" rx="9" fill="var(--theme)" opacity=".12"/>
+<text x="20" y="77" font-weight="700" fill="var(--theme)">Qui agit ?</text><text x="20" y="90">acteur public ou privé</text>
+<rect x="155" y="62" width="135" height="34" rx="9" fill="var(--theme)" opacity=".12"/>
+<text x="165" y="77" font-weight="700" fill="var(--theme)">Sur quoi ?</text><text x="165" y="90">vente, mur, argent</text>
+<path d="M150 96v12" stroke="var(--theme)" stroke-width="2"/><path d="M146 106l4 6 4-6z" fill="var(--theme)"/>
+<rect x="10" y="112" width="280" height="28" rx="9" fill="#fff" stroke="var(--theme)" stroke-width="1.5"/>
+<text x="22" y="130" font-weight="700" fill="var(--theme)">Livre 1, 2, 3 ou 4</text>
+</g></svg>`,
+        legende: "Deux questions suffisent le plus souvent à orienter la recherche.",
+        html: `<div class="cadre-formule"><div class="cf-titre">Repère de méthode</div>
+Un acteur public ou une organisation territoriale → <b>livre 1</b>. Une vente de voyage ou un métier réglementé → <b>livre 2</b>. Un hébergement ou un aménagement → <b>livre 3</b>. De l'argent, des chèques-vacances ou un impôt → <b>livre 4</b>.</div>
+<ul class="points">
+<li>Les règles de la vente de voyages se trouvent dans le livre 2 : c'est le cœur du programme de première année.</li>
+<li>Le classement d'un hôtel relève du livre 3, mais le classement d'un office de tourisme relève du livre 1.</li>
+</ul>`
+      }
+    ],
+    retenir: [
+      "Le Code du tourisme date de 2006 : il rassemble les textes législatifs et réglementaires du secteur.",
+      "Il est organisé en quatre livres thématiques.",
+      "Livre 1 : organisation générale et acteurs institutionnels. Livre 2 : activités et professions, dont la vente de voyages.",
+      "Livre 3 : hébergements, équipements et aménagements. Livre 4 : financement de l'accès aux vacances et fiscalité.",
+      "Il s'applique aux acteurs commerciaux, institutionnels et associatifs du tourisme."
+    ]
+  },
+  cas: {
+    org: "Office de tourisme intercommunal « Portes du Ried »",
+    contexte: `Cet office de tourisme fictif couvre huit communes rurales d'Alsace. Il souhaite obtenir un classement en catégorie I, ouvrir une boutique de produits locaux et vendre lui-même des séjours « vélo et patrimoine » de deux nuits. Sa directrice vous confie l'étude juridique du projet.`,
+    svg: `<svg viewBox="0 0 300 170" role="img" aria-label="Projet de l'office de tourisme">
+<g font-size="10" fill="#243037">
+<rect x="78" y="10" width="144" height="32" rx="10" fill="var(--theme)" opacity=".14"/>
+<text x="150" y="30" text-anchor="middle" font-weight="700" fill="var(--theme)">Projet de l'office</text>
+<path d="M150 42v12M55 54h190M55 54v12M150 54v12M245 54v12" stroke="var(--theme)" stroke-width="1.6" fill="none"/>
+<rect x="8" y="66" width="94" height="52" rx="9" fill="#fff" stroke="var(--theme)" stroke-width="1.5"/>
+<text x="55" y="86" text-anchor="middle">Classement</text><text x="55" y="99" text-anchor="middle">de l'office</text><text x="55" y="112" text-anchor="middle" fill="var(--theme)" font-weight="700">catégorie I</text>
+<rect x="104" y="66" width="92" height="52" rx="9" fill="#fff" stroke="var(--theme)" stroke-width="1.5"/>
+<text x="150" y="86" text-anchor="middle">Boutique de</text><text x="150" y="99" text-anchor="middle">produits</text><text x="150" y="112" text-anchor="middle">locaux</text>
+<rect x="198" y="66" width="94" height="52" rx="9" fill="#fff" stroke="var(--theme)" stroke-width="1.5"/>
+<text x="245" y="86" text-anchor="middle">Séjours vélo</text><text x="245" y="99" text-anchor="middle">2 nuits</text><text x="245" y="112" text-anchor="middle" fill="var(--theme)" font-weight="700">vendus</text>
+<text x="150" y="140" text-anchor="middle" fill="#5C6B74">Trois chantiers, trois livres du code à consulter</text>
+</g></svg>`,
+    docs: [
+      {
+        titre: "Document 1 — Note interne de la directrice",
+        html: `<p>« Nous visons le classement en catégorie I, qui suppose un accueil ouvert toute l'année et une information en deux langues étrangères. En parallèle, nous voulons devenir un vrai point de vente : séjours de deux nuits avec hébergement chez l'habitant, location de vélos et visite guidée du vignoble. Enfin, nous souhaitons accepter les chèques-vacances pour cette nouvelle offre. »</p>`
+      },
+      {
+        titre: "Document 2 — Budget prévisionnel du projet (en euros)",
+        html: `<div class="tab-wrap"><table>
+<tr><th>Poste</th><th>Année 1</th><th>Année 2</th><th>Part année 2</th></tr>
+<tr><td>Accueil et information</td><td>96 000</td><td>99 000</td><td>45 %</td></tr>
+<tr><td>Promotion du territoire</td><td>54 000</td><td>57 000</td><td>26 %</td></tr>
+<tr><td>Vente de séjours</td><td>18 000</td><td>44 000</td><td>20 %</td></tr>
+<tr><td>Boutique</td><td>12 000</td><td>20 000</td><td>9 %</td></tr>
+<tr><td><b>Total</b></td><td><b>180 000</b></td><td><b>220 000</b></td><td><b>100 %</b></td></tr>
+</table></div>`
+      }
+    ],
+    questions: [
+      {
+        points: 3,
+        enonce: "Pour chacun des trois chantiers de l'office (classement, vente de séjours, chèques-vacances), indiquez le livre du Code du tourisme à consulter et justifiez.",
+        corr: `<p><b>Classement de l'office → livre 1.</b> Le classement des offices de tourisme, des communes touristiques et des stations classées fait partie de l'organisation générale du tourisme.</p>
+<p><b>Vente de séjours de deux nuits → livre 2.</b> L'office devient vendeur d'un produit touristique : il entre dans le régime de la vente de voyages et de séjours, qui relève des activités et professions du tourisme.</p>
+<p><b>Chèques-vacances → livre 4.</b> Ce livre encadre le financement de l'accès aux vacances, les chèques-vacances et le rôle de l'ANCV.</p>`
+      },
+      {
+        points: 3,
+        enonce: "À quelle famille d'acteurs l'office appartient-il ? Son projet de vente change-t-il cette qualification ? Expliquez.",
+        corr: `<p>L'office de tourisme est un <b>acteur institutionnel</b> : il est créé par les communes pour accueillir, informer et promouvoir le territoire.</p>
+<p>Le projet ne change pas sa nature institutionnelle, mais il ajoute une <b>activité commerciale</b>. En vendant lui-même un séjour composé de plusieurs services, l'office se soumet aux mêmes obligations que les autres vendeurs de voyages. Un acteur peut donc relever de plusieurs livres du code en même temps.</p>`
+      },
+      {
+        points: 4,
+        enonce: "À l'aide du document 2, analysez l'évolution de la place de la vente dans le budget et montrez en quoi elle justifie une vigilance juridique accrue.",
+        corr: `<p><b>Calcul.</b> La vente de séjours passe de 18 000 € à 44 000 €, soit une progression de 26 000 €, c'est-à-dire environ + 144 % en un an. Sa part dans le budget passe d'environ 10 % (18 000 / 180 000) à 20 %.</p>
+<p><b>Analyse.</b> La vente devient le troisième poste du budget et double son poids relatif, alors que l'accueil et la promotion progressent faiblement. L'office cesse d'être un simple informateur du territoire : il engage sa responsabilité sur des prestations vendues à des clients.</p>
+<p><b>Conséquence.</b> Cette activité le fait entrer dans le champ du livre 2 du code. Elle suppose donc d'en respecter toutes les obligations, ce qui demande une sécurisation juridique sans rapport avec celle d'une simple mission d'accueil.</p>`
+      }
+    ]
+  },
+  qcm: [
+    { q: "En quelle année le Code du tourisme a-t-il été créé ?", props: ["1992", "2006", "2015", "2021"], bonne: 1,
+      expl: "Le code a été créé en 2006 pour rassembler des textes jusque-là dispersés." },
+    { q: "Dans quel livre trouve-t-on les règles de classement des hébergements touristiques ?", props: ["Livre 3", "Livre 1", "Livre 2", "Livre 4"], bonne: 0,
+      expl: "Le livre 3 traite des équipements et des aménagements, donc des hébergements et de leur classement." },
+    { q: "Le rôle d'Atout France et des collectivités territoriales est présenté dans :", props: ["le livre 4", "le livre 3", "le livre 1", "le livre 2"], bonne: 2,
+      expl: "Le livre 1 porte sur l'organisation générale du tourisme et sur les acteurs institutionnels." },
+    { q: "Les conditions d'exercice des guides-conférenciers figurent dans :", props: ["le livre 1", "le livre 3", "le livre 4", "le livre 2"], bonne: 3,
+      expl: "Le livre 2 regroupe les activités et les professions du tourisme, dont les visites guidées dans les musées et monuments." },
+    { q: "Une association de tourisme social est-elle concernée par le Code du tourisme ?", props: ["Non, seules les entreprises le sont", "Oui, les acteurs associatifs en font partie", "Non, sauf si elle emploie des salariés", "Oui, mais uniquement pour la fiscalité"], bonne: 1,
+      expl: "Le code vise trois familles d'acteurs : commerciaux, institutionnels et associatifs." },
+    { q: "Les chèques-vacances et l'ANCV relèvent :", props: ["du livre 2", "du livre 3", "du livre 1", "du livre 4"], bonne: 3,
+      expl: "Le livre 4 encadre le financement de l'accès aux vacances et la fiscalité du tourisme." }
+  ],
+  vf: [
+    { aff: "Le Code du tourisme comporte quatre livres.", rep: true,
+      expl: "Les textes y sont classés par thème, en quatre livres." },
+    { aff: "Le Code du tourisme ne s'applique qu'aux agences de voyages.", rep: false,
+      expl: "Il s'applique aussi aux acteurs institutionnels et associatifs du tourisme." },
+    { aff: "Le classement d'un office de tourisme est traité dans le même livre que le classement d'un hôtel.", rep: false,
+      expl: "L'office de tourisme relève du livre 1, l'hébergement du livre 3." },
+    { aff: "La création du code répond au développement rapide du tourisme.", rep: true,
+      expl: "L'essor du secteur a rendu nécessaire la mise en ordre de règles éparpillées." },
+    { aff: "Les règles fiscales applicables aux acteurs du tourisme sont absentes du code.", rep: false,
+      expl: "Le livre 4 traite précisément de la fiscalité du tourisme, en lien avec le Code général des impôts." }
+  ],
+  flash: [
+    { n: "Code du tourisme", d: "Recueil créé en 2006 qui rassemble, par thème, les textes législatifs et réglementaires applicables au tourisme." },
+    { n: "Livre 1", d: "Organisation générale du tourisme : acteurs institutionnels, classement des offices, des communes touristiques et des stations classées." },
+    { n: "Livre 2", d: "Activités et professions du tourisme : régime de la vente de voyages et de séjours, guides-conférenciers." },
+    { n: "Livre 3", d: "Équipements et aménagements : hébergements touristiques, classement, aménagement des activités sur les territoires." },
+    { n: "Livre 4", d: "Financement de l'accès aux vacances et fiscalité : chèques-vacances, ANCV, dispositions fiscales." },
+    { n: "Acteurs institutionnels", d: "État, collectivités territoriales, comités régionaux et départementaux, offices de tourisme et Atout France." }
+  ]
+},
+
+/* ====================== CHAPITRE 2 ====================== */
+{
+  id: "ch2",
+  theme: "A",
+  ico: "panier",
+  titre: "Le régime de la vente de voyages : produits et acteurs",
+  sous: "Qui est soumis au régime, et sur quels produits ?",
+  cours: {
+    intro: `La vente de voyages et de séjours obéit à un régime particulier, défini dans le livre 2 du Code du tourisme. Ce régime désigne d'une part les produits encadrés, d'autre part les professionnels qui y sont soumis. Savoir si l'on est dans le champ du régime est la première question à se poser.`,
+    sections: [
+      {
+        titre: "1. Les produits visés",
+        svg: `<svg viewBox="0 0 300 180" role="img" aria-label="Produits régis par le régime de la vente de voyages">
+<g font-size="9.5" fill="#243037" text-anchor="middle">
+<rect x="70" y="8" width="160" height="30" rx="9" fill="var(--theme)" opacity=".15"/>
+<text x="150" y="27" font-weight="700" fill="var(--theme)">Produits encadrés</text>
+<path d="M150 38v10M55 48h190M55 48v10M150 48v10M245 48v10" stroke="var(--theme)" stroke-width="1.6" fill="none"/>
+<rect x="8" y="58" width="94" height="36" rx="9" fill="#fff" stroke="var(--theme)" stroke-width="1.5"/>
+<text x="55" y="80" font-weight="700">Forfaits</text>
+<rect x="104" y="58" width="92" height="36" rx="9" fill="#fff" stroke="var(--theme)" stroke-width="1.5"/>
+<text x="150" y="74">Services non</text><text x="150" y="87">produits par soi</text>
+<rect x="198" y="58" width="94" height="36" rx="9" fill="#fff" stroke="var(--theme)" stroke-width="1.5"/>
+<text x="245" y="80" font-weight="700">PVL</text>
+<path d="M150 94v10M100 104h100M100 104v8M200 104v8" stroke="var(--theme)" stroke-width="1.4" fill="none"/>
+<rect x="46" y="112" width="104" height="42" rx="8" fill="var(--theme)" opacity=".1"/>
+<text x="98" y="128">transport,</text><text x="98" y="140">hébergement,</text><text x="98" y="151">location de voiture</text>
+<rect x="156" y="112" width="104" height="42" rx="8" fill="var(--theme)" opacity=".1"/>
+<text x="208" y="128">services</text><text x="208" y="140">touristiques :</text><text x="208" y="151">visites, activités</text>
+</g></svg>`,
+        legende: "Trois catégories de produits entrent dans le régime.",
+        html: `<ul class="points">
+<li>Les <b>forfaits</b>, c'est-à-dire les combinaisons de services vendues à un prix global.</li>
+<li>Les <b>services de voyage</b> que le vendeur ne produit pas lui-même : transport, hébergement, location de voiture, mais aussi services touristiques comme une visite guidée ou une activité de loisir.</li>
+<li>Les <b>prestations de voyage liées (PVL)</b>, étudiées au chapitre suivant.</li>
+</ul>
+<div class="cadre-formule"><div class="cf-titre">Le réflexe à avoir</div>
+Le vendeur produit-il lui-même la prestation ? Si <b>non</b>, il revend le service d'un autre : le régime s'applique.</div>`
+      },
+      {
+        titre: "2. Qui est concerné, qui ne l'est pas",
+        svg: `<svg viewBox="0 0 300 170" role="img" aria-label="Acteurs concernés et acteurs exclus">
+<g font-size="9.5" fill="#243037">
+<rect x="6" y="10" width="138" height="150" rx="12" fill="#eaf6ed" stroke="#2f9e44" stroke-width="1.5"/>
+<circle cx="30" cy="32" r="10" fill="#2f9e44" opacity=".2"/><path d="M25 32l4 4 7-8" stroke="#2f9e44" stroke-width="2" fill="none" stroke-linecap="round"/>
+<text x="46" y="36" font-weight="700" fill="#1c6b2b">Concernés</text>
+<text x="16" y="60">Personnes physiques</text><text x="16" y="73">ou morales qui</text><text x="16" y="86">élaborent et vendent</text><text x="16" y="99">des produits</text><text x="16" y="112">touristiques, ou des</text><text x="16" y="125">services qu'elles ne</text><text x="16" y="138">produisent pas</text><text x="16" y="151">elles-mêmes</text>
+<rect x="156" y="10" width="138" height="150" rx="12" fill="#fdecec" stroke="#d62828" stroke-width="1.5"/>
+<circle cx="180" cy="32" r="10" fill="#d62828" opacity=".18"/><path d="M176 28l8 8M184 28l-8 8" stroke="#d62828" stroke-width="2" stroke-linecap="round"/>
+<text x="196" y="36" font-weight="700" fill="#8c1414">Exclus</text>
+<text x="166" y="60">Vente occasionnelle</text><text x="166" y="73">sans but lucratif ou</text><text x="166" y="86">à groupe restreint</text>
+<text x="166" y="105">Simple délivrance de</text><text x="166" y="118">titres de transport</text>
+<text x="166" y="137">Professionnels du</text><text x="166" y="150">voyage d'affaires</text>
+</g></svg>`,
+        legende: "Être exclu du régime, c'est échapper à ses obligations.",
+        html: `<div class="tab-wrap"><table>
+<tr><th>Situation</th><th>Régime applicable ?</th></tr>
+<tr><td>Agence qui assemble vol + hôtel + excursion</td><td>Oui</td></tr>
+<tr><td>Association qui organise une sortie par an, sans but lucratif, pour ses adhérents</td><td>Non</td></tr>
+<tr><td>Transporteur qui vend seulement des billets pour ses propres lignes</td><td>Non</td></tr>
+<tr><td>Point de vente qui délivre uniquement des titres de transport terrestre pour le compte de transporteurs</td><td>Non</td></tr>
+<tr><td>Professionnel spécialisé dans le voyage d'affaires</td><td>Non</td></tr>
+</table></div>
+<ul class="points">
+<li>L'exclusion des ventes occasionnelles suppose trois conditions souvent liées : caractère occasionnel, absence de but lucratif et public limité.</li>
+<li>Dès qu'un vol sec se transforme en combinaison de services, l'exclusion du transporteur ne joue plus.</li>
+</ul>`
+      }
+    ],
+    retenir: [
+      "Le régime de l'offre et de la vente de voyages et de séjours figure aux articles L211-1 à L211-24 du Code du tourisme.",
+      "Trois produits sont visés : les forfaits, les services de voyage non produits par le vendeur et les prestations de voyage liées.",
+      "Sont concernées les personnes physiques ou morales qui élaborent et vendent des produits touristiques ou des services qu'elles ne produisent pas elles-mêmes.",
+      "Sont exclues les ventes occasionnelles sans but lucratif ou réservées à un groupe restreint.",
+      "Sont également exclus la simple délivrance de titres de transport et les professionnels du voyage d'affaires."
+    ]
+  },
+  cas: {
+    org: "« Ried Mobilités », société de transport de voyageurs",
+    contexte: `Société fictive implantée près de Strasbourg, Ried Mobilités exploite des lignes d'autocars et vend les billets correspondants. Pour développer son activité le week-end, elle teste deux nouvelles offres et s'interroge sur ses obligations.`,
+    svg: `<svg viewBox="0 0 300 170" role="img" aria-label="Deux offres testées par le transporteur">
+<g font-size="9.5" fill="#243037">
+<rect x="8" y="12" width="136" height="146" rx="12" fill="#fff" stroke="var(--theme)" stroke-width="1.5"/>
+<text x="76" y="32" text-anchor="middle" font-weight="700" fill="var(--theme)">Offre A</text>
+<rect x="26" y="44" width="100" height="26" rx="7" fill="var(--theme)" opacity=".12"/>
+<text x="76" y="61" text-anchor="middle">Billet autocar</text>
+<text x="76" y="92" text-anchor="middle">vendu seul,</text><text x="76" y="105" text-anchor="middle">sur ses propres</text><text x="76" y="118" text-anchor="middle">lignes</text>
+<text x="76" y="142" text-anchor="middle" font-weight="700" fill="#2f9e44">19 € </text>
+<rect x="156" y="12" width="136" height="146" rx="12" fill="#fff" stroke="var(--theme)" stroke-width="1.5"/>
+<text x="224" y="32" text-anchor="middle" font-weight="700" fill="var(--theme)">Offre B</text>
+<rect x="174" y="44" width="100" height="26" rx="7" fill="var(--theme)" opacity=".12"/>
+<text x="224" y="61" text-anchor="middle">Autocar + hôtel</text>
+<text x="224" y="92" text-anchor="middle">+ entrée au</text><text x="224" y="105" text-anchor="middle">marché de Noël,</text><text x="224" y="118" text-anchor="middle">2 jours 1 nuit</text>
+<text x="224" y="142" text-anchor="middle" font-weight="700" fill="#2f9e44">149 €</text>
+</g></svg>`,
+    docs: [
+      {
+        titre: "Document 1 — Présentation des deux offres",
+        html: `<p><b>Offre A.</b> Vente d'un aller-retour en autocar sur une ligne exploitée par la société, sans autre service. Le client reçoit un titre de transport.</p>
+<p><b>Offre B.</b> Formule « Noël en Alsace » : transport en autocar, une nuit en hôtel partenaire et entrée à un marché de Noël, le tout réservé en une fois et facturé à un prix unique. L'hôtel et le marché ne sont pas exploités par la société.</p>`
+      },
+      {
+        titre: "Document 2 — Prévisions de vente sur un trimestre",
+        html: `<div class="tab-wrap"><table>
+<tr><th>Offre</th><th>Ventes prévues</th><th>Prix</th><th>Chiffre d'affaires</th></tr>
+<tr><td>A — billet seul</td><td>2 400</td><td>19 €</td><td>45 600 €</td></tr>
+<tr><td>B — formule 2 jours</td><td>380</td><td>149 €</td><td>56 620 €</td></tr>
+<tr><td><b>Total</b></td><td><b>2 780</b></td><td>—</td><td><b>102 220 €</b></td></tr>
+</table></div>`
+      }
+    ],
+    questions: [
+      {
+        points: 2,
+        enonce: "L'offre A entre-t-elle dans le régime de la vente de voyages et de séjours ? Justifiez.",
+        corr: `<p><b>Non.</b> La société se borne à délivrer un titre de transport pour une ligne qu'elle exploite elle-même. Le régime ne s'applique pas aux transporteurs qui se limitent à la délivrance de titres de transport. Aucun autre service n'est associé : il n'y a ni combinaison ni revente de la prestation d'un tiers.</p>`
+      },
+      {
+        points: 3,
+        enonce: "Qualifiez l'offre B et indiquez les conséquences pour la société.",
+        corr: `<p><b>Qualification.</b> L'offre B associe trois services de voyage de nature différente, pour un même séjour incluant une nuitée, vendus en une seule fois à un prix unique. Elle sort donc du simple transport et relève du régime de la vente de voyages et de séjours.</p>
+<p><b>Point décisif.</b> L'hébergement et l'entrée au marché de Noël ne sont pas produits par la société : elle revend les prestations de tiers.</p>
+<p><b>Conséquences.</b> Pour cette offre, la société devient un opérateur de voyages et de séjours. Elle doit respecter les obligations attachées à ce statut, en particulier l'immatriculation et les garanties exigées des vendeurs de voyages, et elle répond de la bonne exécution des prestations vendues.</p>`
+      },
+      {
+        points: 3,
+        enonce: "À partir du document 2, mesurez le poids de l'offre B et expliquez pourquoi un faible nombre de ventes peut suffire à changer la situation juridique de l'entreprise.",
+        corr: `<p><b>Calcul.</b> L'offre B représente 380 ventes sur 2 780, soit environ 14 % des ventes, mais 56 620 € sur 102 220 €, soit environ 55 % du chiffre d'affaires prévu.</p>
+<p><b>Analyse.</b> La formule rapporte plus que le billet seul alors qu'elle est huit fois moins vendue : le panier moyen est bien plus élevé.</p>
+<p><b>Explication juridique.</b> Le régime ne dépend ni du volume de ventes ni du chiffre d'affaires, mais de la nature du produit vendu. Une seule formule combinée suffit à faire entrer l'entreprise dans le champ du régime, même si elle reste marginale en nombre de dossiers.</p>`
+      }
+    ]
+  },
+  qcm: [
+    { q: "Le régime de l'offre et de la vente de voyages et de séjours est défini par les articles :", props: ["L211-1 à L211-24 du Code du tourisme", "L111-1 à L111-10 du Code du tourisme", "L311-1 à L311-9 du Code du tourisme", "L411-1 à L411-5 du Code du tourisme"], bonne: 0,
+      expl: "Ce régime se trouve aux articles L211-1 à L211-24, dans le livre 2 du code." },
+    { q: "Lequel de ces produits n'entre pas dans les trois catégories encadrées par le régime ?", props: ["Un forfait touristique", "Une prestation de voyage liée", "Un billet de train vendu par le transporteur lui-même", "Une nuit d'hôtel revendue par une agence"], bonne: 2,
+      expl: "La simple délivrance d'un titre de transport par le transporteur reste hors du régime." },
+    { q: "Une association sportive organise un déplacement unique pour ses adhérents, sans bénéfice. Elle est :", props: ["soumise au régime dès le premier voyage", "exclue du régime", "soumise seulement si le voyage dure plus de trois jours", "exclue uniquement si elle n'a pas de salarié"], bonne: 1,
+      expl: "Les ventes occasionnelles, sans but lucratif et réservées à un groupe limité sont exclues du régime." },
+    { q: "Quels professionnels sont expressément exclus du régime par le Code du tourisme ?", props: ["Les tour-opérateurs", "Les plateformes de réservation en ligne", "Les hébergeurs classés", "Les professionnels du voyage d'affaires"], bonne: 3,
+      expl: "Le voyage d'affaires fait partie des exclusions prévues par le code." },
+    { q: "Un service de voyage entre dans le régime lorsqu'il est :", props: ["produit par le vendeur lui-même", "vendu hors saison", "non produit par le vendeur", "vendu à moins de 100 €"], bonne: 2,
+      expl: "Le critère est que le vendeur ne produit pas lui-même le service qu'il commercialise." },
+    { q: "Parmi ces services, lequel est cité comme service touristique et non comme service de voyage principal ?", props: ["La visite guidée d'un vignoble", "Le transport aérien", "L'hébergement", "La location de voiture"], bonne: 0,
+      expl: "Transport, hébergement et location de voiture sont les trois services de voyage principaux ; les visites et activités sont des services touristiques." }
+  ],
+  vf: [
+    { aff: "Un vendeur de coffrets cadeaux de séjours est concerné par le Code du tourisme.", rep: true,
+      expl: "Les émetteurs de bons et de coffrets cadeaux figurent parmi les acteurs commerciaux visés." },
+    { aff: "Le régime s'applique aux personnes physiques comme aux personnes morales.", rep: true,
+      expl: "Le code vise expressément les deux, dès lors qu'elles vendent des produits touristiques." },
+    { aff: "Un guichet qui délivre seulement des titres de transport terrestre pour le compte d'un transporteur est soumis au régime.", rep: false,
+      expl: "Cette activité est exclue du régime." },
+    { aff: "Vendre une activité de loisir que l'on n'organise pas soi-même fait entrer dans le régime.", rep: true,
+      expl: "Revendre un service que l'on ne produit pas est précisément le critère du régime." },
+    { aff: "Une agence échappe au régime si elle réalise moins de dix ventes par an.", rep: false,
+      expl: "Aucun seuil de chiffre d'affaires ni de nombre de ventes n'existe : c'est la nature de l'activité qui compte, et une activité professionnelle régulière n'est pas occasionnelle." }
+  ],
+  flash: [
+    { n: "Régime de la vente de voyages", d: "Ensemble de règles des articles L211-1 à L211-24 encadrant l'offre et la vente de voyages et de séjours." },
+    { n: "Service de voyage", d: "Transport, hébergement, location de voiture ou tout autre service touristique que le vendeur ne produit pas lui-même." },
+    { n: "Acteur concerné", d: "Personne physique ou morale qui élabore et vend, ou propose à la vente, des produits touristiques ou des services non produits par elle." },
+    { n: "Vente occasionnelle", d: "Vente non répétée, sans but lucratif ou réservée à un groupe limité : elle échappe au régime." },
+    { n: "Vol sec", d: "Titre de transport vendu seul, sans autre service associé." },
+    { n: "Voyage d'affaires", d: "Déplacement professionnel ; les professionnels spécialisés dans ce domaine sont exclus du régime." }
+  ]
+},
+
+/* ====================== CHAPITRE 3 ====================== */
+{
+  id: "ch3",
+  theme: "B",
+  ico: "puzzle",
+  titre: "Forfait, forfait « click through » et PVL",
+  sous: "Trois qualifications à ne pas confondre.",
+  cours: {
+    intro: `Un même panier de services peut recevoir plusieurs qualifications juridiques, selon la manière dont il a été vendu. La protection du voyageur n'est pas la même dans chaque cas. Savoir qualifier un produit est donc une compétence centrale du vendeur.`,
+    sections: [
+      {
+        titre: "1. Le forfait",
+        svg: `<svg viewBox="0 0 300 160" role="img" aria-label="Les trois conditions du forfait">
+<g font-size="10" fill="#243037" text-anchor="middle">
+<rect x="10" y="16" width="80" height="54" rx="10" fill="#fff" stroke="var(--theme)" stroke-width="1.6"/>
+<text x="50" y="38">2 services</text><text x="50" y="52">différents</text>
+<text x="104" y="48" font-size="20" font-weight="700" fill="var(--theme)">+</text>
+<rect x="118" y="16" width="80" height="54" rx="10" fill="#fff" stroke="var(--theme)" stroke-width="1.6"/>
+<text x="158" y="38">plus de 24 h</text><text x="158" y="52">ou 1 nuitée</text>
+<text x="212" y="48" font-size="20" font-weight="700" fill="var(--theme)">+</text>
+<rect x="226" y="16" width="64" height="54" rx="10" fill="#fff" stroke="var(--theme)" stroke-width="1.6"/>
+<text x="258" y="38">prix tout</text><text x="258" y="52">compris</text>
+<path d="M150 72v14" stroke="var(--theme)" stroke-width="2"/><path d="M146 84l4 7 4-7z" fill="var(--theme)"/>
+<rect x="66" y="94" width="168" height="40" rx="12" fill="var(--theme)" opacity=".16"/>
+<text x="150" y="119" font-weight="700" fill="var(--theme)" font-size="13">FORFAIT</text>
+<text x="150" y="150" fill="#5C6B74" font-size="9">Les trois conditions doivent être réunies</text>
+</g></svg>`,
+        legende: "Si une seule condition manque, ce n'est pas un forfait.",
+        html: `<div class="cadre-formule"><div class="cf-titre">Définition à connaître</div>
+<b>Forfait</b> = au moins <b>deux types différents</b> de services de voyage pour un même produit, sur une durée <b>supérieure à 24 heures ou comprenant une nuitée</b>, vendus à un <b>prix tout compris</b>.</div>
+<ul class="points">
+<li>« Deux types différents » : deux nuits d'hôtel ne font pas un forfait, mais une nuit d'hôtel et un transfert, oui.</li>
+<li>Le prix global est un indice fort : le client ne voit pas le détail du prix de chaque service.</li>
+</ul>`
+      },
+      {
+        titre: "2. Le forfait « click through »",
+        svg: `<svg viewBox="0 0 300 160" role="img" aria-label="Forfait click through en 24 heures">
+<g font-size="9.5" fill="#243037">
+<circle cx="40" cy="48" r="16" fill="var(--theme)" opacity=".16"/><text x="40" y="52" text-anchor="middle" font-weight="700" fill="var(--theme)">1</text>
+<text x="40" y="82" text-anchor="middle">Réservation</text><text x="40" y="94" text-anchor="middle">en ligne</text>
+<path d="M60 48h50" stroke="var(--theme)" stroke-width="1.8"/><path d="M108 44l8 4-8 4z" fill="var(--theme)"/>
+<rect x="118" y="30" width="72" height="36" rx="9" fill="#fff" stroke="var(--theme)" stroke-width="1.5"/>
+<text x="154" y="46" text-anchor="middle">transfert des</text><text x="154" y="58" text-anchor="middle">coordonnées</text>
+<path d="M192 48h46" stroke="var(--theme)" stroke-width="1.8"/><path d="M236 44l8 4-8 4z" fill="var(--theme)"/>
+<circle cx="262" cy="48" r="16" fill="var(--theme)" opacity=".16"/><text x="262" y="52" text-anchor="middle" font-weight="700" fill="var(--theme)">2</text>
+<text x="262" y="82" text-anchor="middle">2e contrat</text>
+<rect x="40" y="108" width="222" height="26" rx="8" fill="#fff6ee" stroke="#E8762C" stroke-width="1.5"/>
+<text x="151" y="125" text-anchor="middle" fill="#9c4a10" font-weight="700">dans les 24 heures qui suivent</text>
+</g></svg>`,
+        legende: "Deux conditions cumulatives : les données passent, et le second contrat est rapide.",
+        html: `<ul class="points">
+<li>Le voyageur réserve lui-même, en ligne, auprès de <b>professionnels différents</b>.</li>
+<li>Le professionnel de la première réservation <b>transmet les coordonnées personnelles</b> du voyageur à un ou plusieurs autres professionnels.</li>
+<li>Les contrats supplémentaires sont conclus <b>dans les 24 heures</b> qui suivent la confirmation de la première réservation.</li>
+<li>Réunies, ces conditions transforment une suite d'achats en un forfait : le régime protecteur du forfait s'applique.</li>
+</ul>`
+      },
+      {
+        titre: "3. La prestation de voyage liée (PVL)",
+        svg: `<svg viewBox="0 0 300 170" role="img" aria-label="Comparaison forfait et prestation de voyage liée">
+<g font-size="9.5" fill="#243037">
+<rect x="6" y="10" width="138" height="150" rx="12" fill="var(--theme)" opacity=".1"/>
+<text x="75" y="32" text-anchor="middle" font-weight="700" fill="var(--theme)">FORFAIT</text>
+<text x="18" y="56">un seul contrat</text>
+<text x="18" y="76">prix tout compris</text>
+<text x="18" y="96">données transmises</text>
+<text x="18" y="116">2 services ou plus</text>
+<text x="18" y="142" font-weight="700" fill="#2f9e44">protection la plus forte</text>
+<rect x="156" y="10" width="138" height="150" rx="12" fill="#fff" stroke="var(--theme)" stroke-width="1.5"/>
+<text x="225" y="32" text-anchor="middle" font-weight="700" fill="var(--theme)">PVL</text>
+<text x="168" y="56">contrats séparés</text>
+<text x="168" y="76">prix séparés</text>
+<text x="168" y="96">pas de transfert</text>
+<text x="168" y="116">2 services ou plus</text>
+<text x="168" y="142" font-weight="700" fill="#E8762C">protection allégée</text>
+</g></svg>`,
+        legende: "Même panier de services, mais un mode d'achat différent.",
+        html: `<div class="tab-wrap"><table>
+<tr><th>Critère</th><th>Forfait</th><th>PVL</th></tr>
+<tr><td>Nombre de services</td><td>2 types différents au minimum</td><td>2 types différents au minimum</td></tr>
+<tr><td>Durée</td><td>plus de 24 h ou une nuitée</td><td>au moins 24 h ou une nuitée</td></tr>
+<tr><td>Contrats</td><td>un seul ensemble vendu</td><td>contrats séparés, professionnels individuels</td></tr>
+<tr><td>Données du client</td><td>transmises</td><td>non transmises</td></tr>
+<tr><td>Prix</td><td>tout compris</td><td>payé service par service</td></tr>
+</table></div>
+<div class="cadre-formule"><div class="cf-titre">La règle des 25 %</div>
+Un seul service de voyage associé à un service touristique peut être qualifié de forfait ou de PVL si ce service touristique représente une <b>part significative du prix total, fixée à 25 %</b>, ou s'il constitue une <b>caractéristique essentielle</b> du voyage ou du séjour.</div>`
+      }
+    ],
+    retenir: [
+      "Forfait : au moins deux types différents de services, plus de 24 heures ou une nuitée, un prix tout compris.",
+      "Deux prestations de même nature ne suffisent pas : il faut deux types différents de services.",
+      "Forfait « click through » : réservations en ligne auprès de professionnels différents, transfert des coordonnées du client et contrats conclus dans les 24 heures.",
+      "PVL : mêmes services, mais contrats séparés auprès de professionnels individuels et aucun transfert de données.",
+      "Un service touristique ajouté peut faire basculer la qualification s'il atteint 25 % du prix total ou s'il est une caractéristique essentielle du séjour."
+    ]
+  },
+  cas: {
+    org: "« Vosges Évasion », plateforme de réservation en ligne",
+    contexte: `Plateforme fictive spécialisée dans les séjours de randonnée dans le massif vosgien. Trois clients ont réservé des produits très proches, mais par des chemins différents. L'équipe juridique doit qualifier chaque situation.`,
+    svg: `<svg viewBox="0 0 300 170" role="img" aria-label="Part du service touristique dans le prix total">
+<g font-size="9" fill="#243037">
+<text x="8" y="16" font-size="10" font-weight="700" fill="var(--theme)">Part du service touristique dans le prix</text>
+<line x1="34" y1="130" x2="290" y2="130" stroke="#C9BBA6" stroke-width="1.2"/>
+<line x1="34" y1="70" x2="290" y2="70" stroke="#E8762C" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="238" y="64" fill="#E8762C" font-weight="700">seuil 25 %</text>
+<rect x="56" y="106" width="44" height="24" rx="4" fill="var(--theme)" opacity=".55"/>
+<text x="78" y="122" text-anchor="middle" fill="#fff" font-weight="700">10 %</text>
+<text x="78" y="146" text-anchor="middle">Client 1</text>
+<rect x="128" y="58" width="44" height="72" rx="4" fill="#E8762C" opacity=".8"/>
+<text x="150" y="98" text-anchor="middle" fill="#fff" font-weight="700">30 %</text>
+<text x="150" y="146" text-anchor="middle">Client 2</text>
+<rect x="200" y="82" width="44" height="48" rx="4" fill="var(--theme)" opacity=".55"/>
+<text x="222" y="112" text-anchor="middle" fill="#fff" font-weight="700">20 %</text>
+<text x="222" y="146" text-anchor="middle">Client 3</text>
+</g></svg>`,
+    docs: [
+      {
+        titre: "Document 1 — Trois réservations",
+        html: `<p><b>Client 1.</b> Achète sur la plateforme un séjour « 3 jours au Hohneck » : deux nuits en gîte, navette depuis la gare et accompagnement par un guide de moyenne montagne. Un seul paiement, un prix unique affiché.</p>
+<p><b>Client 2.</b> Réserve une nuit en gîte sur la plateforme. À la confirmation, un lien le conduit vers le site d'un prestataire d'activités ; ses coordonnées lui sont transmises automatiquement. Il réserve une sortie accrobranche le soir même, soit trois heures plus tard, et paie séparément.</p>
+<p><b>Client 3.</b> Réserve une nuit en gîte sur la plateforme, puis, deux jours plus tard et de sa propre initiative, loue une voiture auprès d'un loueur indépendant. Aucune donnée n'a circulé entre les deux professionnels ; les contrats et les paiements sont distincts.</p>`
+      },
+      {
+        titre: "Document 2 — Détail des montants payés (en euros)",
+        html: `<div class="tab-wrap"><table>
+<tr><th>Client</th><th>Hébergement</th><th>Autre service</th><th>Total</th><th>Part du 2<sup>e</sup> service</th></tr>
+<tr><td>1</td><td>230</td><td>Guide : 140 + navette : 30</td><td>400</td><td>42 %</td></tr>
+<tr><td>2</td><td>84</td><td>Accrobranche : 36</td><td>120</td><td>30 %</td></tr>
+<tr><td>3</td><td>96</td><td>Voiture : 24</td><td>120</td><td>20 %</td></tr>
+</table></div>`
+      }
+    ],
+    questions: [
+      {
+        points: 3,
+        enonce: "Qualifiez la réservation du client 1 en vérifiant chaque condition.",
+        corr: `<p><b>Forfait.</b> Les trois conditions sont réunies :</p>
+<ul class="points">
+<li>plusieurs types différents de services : hébergement, transfert et accompagnement ;</li>
+<li>durée de trois jours, avec deux nuitées, donc bien au-delà de 24 heures ;</li>
+<li>un prix unique annoncé au client, payé en une fois.</li>
+</ul>
+<p>Le produit est vendu comme un ensemble par un seul professionnel : c'est la qualification la plus protectrice pour le voyageur.</p>`
+      },
+      {
+        points: 4,
+        enonce: "Qualifiez les réservations des clients 2 et 3, puis expliquez ce qui les distingue.",
+        corr: `<p><b>Client 2 : forfait « click through ».</b> La réservation se fait en ligne auprès de professionnels différents, les coordonnées personnelles du voyageur sont transmises par le professionnel de la première opération, et le second contrat est conclu trois heures plus tard, donc dans les 24 heures suivant la confirmation. Les deux conditions étant remplies, l'ensemble est traité comme un forfait.</p>
+<p><b>Client 3 : prestation de voyage liée.</b> Deux types différents de services pour un même séjour, mais achetés auprès de professionnels individuels, par contrats et paiements séparés, sans aucun transfert de données. Le délai de deux jours écarte en outre le mécanisme du « click through ».</p>
+<p><b>Différence essentielle.</b> Ce n'est pas le contenu du panier qui change, mais le mode de vente : transfert des données et achat dans les 24 heures d'un côté, démarche autonome du client de l'autre. La protection du voyageur est plus forte dans le premier cas.</p>`
+      },
+      {
+        points: 3,
+        enonce: "À l'aide du document 2, examinez la part du second service pour les clients 2 et 3 et indiquez ce que cette donnée apporte à la qualification.",
+        corr: `<p><b>Calculs.</b> Client 2 : 36 / 120 = 30 % du prix total. Client 3 : 24 / 120 = 20 %.</p>
+<p><b>Lecture.</b> Le service touristique du client 2 dépasse le seuil de 25 % retenu comme part significative ; celui du client 3 reste en dessous.</p>
+<p><b>Portée.</b> Ce seuil sert à qualifier les combinaisons d'un seul service de voyage avec un service touristique. Il confirme ici le poids de l'activité achetée par le client 2, mais la qualification de forfait repose d'abord sur le transfert des données et sur le délai de 24 heures. Un service touristique peut d'ailleurs faire basculer la qualification même en dessous du seuil, s'il constitue une caractéristique essentielle du séjour.</p>`
+      }
+    ]
+  },
+  qcm: [
+    { q: "Quelle durée minimale est exigée pour qualifier un forfait ?", props: ["Plus de 12 heures", "Plus de 24 heures ou une nuitée", "Au moins trois jours", "Aucune durée minimale"], bonne: 1,
+      expl: "Le forfait suppose plus de 24 heures ou l'inclusion d'une nuitée." },
+    { q: "Deux nuits dans le même hôtel, vendues ensemble, constituent :", props: ["un forfait", "une PVL", "ni l'un ni l'autre, faute de deux types différents de services", "un forfait click through"], bonne: 2,
+      expl: "Il faut au moins deux types différents de services : deux nuits d'hôtel restent un seul type de service." },
+    { q: "Dans le forfait « click through », le second contrat doit être conclu :", props: ["dans les 48 heures", "avant le départ", "dans les 24 heures suivant la confirmation de la première réservation", "le même jour civil"], bonne: 2,
+      expl: "Le délai court sur 24 heures à partir de la confirmation de la première réservation." },
+    { q: "Quel élément caractérise la PVL et l'oppose au forfait ?", props: ["Le prix tout compris", "L'absence de transfert des données du client", "La durée inférieure à 24 heures", "La vente par une seule agence"], bonne: 1,
+      expl: "Dans la PVL, les contrats sont séparés et les données du client ne sont pas transmises." },
+    { q: "La part significative retenue pour qu'un service touristique fasse basculer la qualification est de :", props: ["10 %", "15 %", "20 %", "25 %"], bonne: 3,
+      expl: "Le seuil de 25 % du montant total est retenu comme part significative." },
+    { q: "Un service touristique représentant 18 % du prix total peut-il faire qualifier l'ensemble de forfait ou de PVL ?", props: ["Oui, s'il constitue une caractéristique essentielle du voyage", "Non, jamais en dessous de 25 %", "Oui, mais seulement pour les voyages scolaires", "Non, sauf accord écrit du client"], bonne: 0,
+      expl: "Le seuil de 25 % n'est pas le seul critère : un service touristique essentiel au voyage suffit également." }
+  ],
+  vf: [
+    { aff: "Le forfait suppose un prix tout compris.", rep: true,
+      expl: "La vente à un prix global fait partie de la définition du forfait." },
+    { aff: "Dans le forfait « click through », le voyageur réserve auprès d'un seul professionnel.", rep: false,
+      expl: "Il réserve en ligne auprès de professionnels différents ; ce sont le transfert des données et le délai de 24 heures qui relient les contrats." },
+    { aff: "La PVL concerne des services achetés par contrats séparés.", rep: true,
+      expl: "Chaque service fait l'objet d'un contrat distinct auprès d'un professionnel individuel." },
+    { aff: "Un transfert des coordonnées du client est nécessaire pour qualifier une PVL.", rep: false,
+      expl: "C'est l'inverse : l'absence de transfert des données caractérise la PVL." },
+    { aff: "Une combinaison d'un service de voyage et d'un service touristique peut être qualifiée de forfait ou de PVL.", rep: true,
+      expl: "Elle le peut si le service touristique atteint une part significative du prix, fixée à 25 %, ou s'il est une caractéristique essentielle du séjour." }
+  ],
+  flash: [
+    { n: "Forfait", d: "Combinaison d'au moins deux types différents de services de voyage, sur plus de 24 heures ou avec une nuitée, vendue à un prix tout compris." },
+    { n: "Forfait click through", d: "Réservations en ligne auprès de professionnels différents, avec transfert des coordonnées du voyageur et contrats conclus dans les 24 heures suivant la première confirmation." },
+    { n: "Prestation de voyage liée", d: "Au moins deux types différents de services pour un même séjour d'au moins 24 heures ou avec nuitée, achetés par contrats séparés, sans transfert des données du client." },
+    { n: "Règle des 25 %", d: "Part significative du prix total à partir de laquelle un service touristique ajouté peut faire qualifier l'ensemble de forfait ou de PVL." },
+    { n: "Caractéristique essentielle", d: "Service touristique qui donne au voyage son intérêt principal : il peut suffire à faire basculer la qualification, même sous le seuil de 25 %." },
+    { n: "Deux types différents", d: "Condition du forfait : deux prestations de même nature, comme deux nuits d'hôtel, ne suffisent pas." }
+  ]
+},
+/* ====================== CHAPITRE 4 ====================== */
+{
+  id: "ch4",
+  theme: "B",
+  ico: "bouclier",
+  titre: "La responsabilité de plein droit",
+  sous: "Un seul interlocuteur répond de tout le voyage.",
+  cours: {
+    intro: `Quand un voyageur achète un forfait, il traite avec un professionnel unique, même si le séjour mobilise des dizaines de prestataires. Le droit en tire une conséquence forte : le vendeur répond de la bonne exécution de l'ensemble. Il ne peut s'en dégager que dans des cas précis.`,
+    sections: [
+      {
+        titre: "1. Le principe",
+        svg: `<svg viewBox="0 0 300 175" role="img" aria-label="Le vendeur répond de tous les prestataires">
+<g font-size="9.5" fill="#243037" text-anchor="middle">
+<rect x="104" y="8" width="92" height="32" rx="9" fill="var(--theme)" opacity=".16"/>
+<text x="150" y="28" font-weight="700" fill="var(--theme)">Voyageur</text>
+<path d="M150 40v18" stroke="var(--theme)" stroke-width="2"/><path d="M146 56l4 7 4-7z" fill="var(--theme)"/>
+<text x="206" y="54" font-size="8.5" fill="#5C6B74">réclame à</text>
+<rect x="86" y="64" width="128" height="34" rx="9" fill="#fff" stroke="var(--theme)" stroke-width="2"/>
+<text x="150" y="85" font-weight="700" fill="var(--theme)">Vendeur du forfait</text>
+<path d="M150 98v12M52 110h196M52 110v12M150 110v12M248 110v12" stroke="var(--theme)" stroke-width="1.5" fill="none"/>
+<rect x="12" y="122" width="80" height="34" rx="8" fill="var(--theme)" opacity=".1"/>
+<text x="52" y="143">compagnie</text>
+<rect x="110" y="122" width="80" height="34" rx="8" fill="var(--theme)" opacity=".1"/>
+<text x="150" y="143">hôtelier</text>
+<rect x="208" y="122" width="80" height="34" rx="8" fill="var(--theme)" opacity=".1"/>
+<text x="248" y="143">réceptif</text>
+<text x="150" y="170" font-size="8.5" fill="#5C6B74">le client n'a pas à poursuivre chaque prestataire</text>
+</g></svg>`,
+        legende: "La responsabilité remonte au vendeur, quel que soit l'exécutant.",
+        html: `<div class="cadre-formule"><div class="cf-titre">Le principe (article L211-16)</div>
+Le professionnel qui vend un forfait est <b>responsable de plein droit</b> de l'exécution des services prévus au contrat, qu'il les exécute lui-même ou qu'il les fasse exécuter par d'autres prestataires.</div>
+<ul class="points">
+<li><b>De plein droit</b> signifie que le voyageur n'a pas à prouver une faute du vendeur : il lui suffit d'établir que la prestation promise n'a pas été correctement fournie.</li>
+<li>Le vendeur peut ensuite se retourner contre le prestataire défaillant, mais c'est une affaire entre professionnels.</li>
+<li>Cette règle est la contrepartie du prix global : le client a acheté un résultat, pas une liste de prestataires.</li>
+</ul>`
+      },
+      {
+        titre: "2. Les trois causes d'exonération",
+        svg: `<svg viewBox="0 0 300 160" role="img" aria-label="Trois causes d'exonération">
+<g font-size="9" fill="#243037" text-anchor="middle">
+<rect x="6" y="16" width="90" height="118" rx="11" fill="#fff" stroke="var(--theme)" stroke-width="1.5"/>
+<circle cx="51" cy="44" r="14" fill="var(--theme)" opacity=".14"/>
+<path d="M51 38a4 4 0 1 1 0 8 4 4 0 0 1 0-8M43 54a8 8 0 0 1 16 0" fill="none" stroke="var(--theme)" stroke-width="1.6"/>
+<text x="51" y="78" font-weight="700" fill="var(--theme)">Le voyageur</text>
+<text x="51" y="96">le dommage</text><text x="51" y="108">lui est</text><text x="51" y="120">imputable</text>
+<rect x="104" y="16" width="92" height="118" rx="11" fill="#fff" stroke="var(--theme)" stroke-width="1.5"/>
+<circle cx="150" cy="44" r="14" fill="var(--theme)" opacity=".14"/>
+<path d="M142 50l8-12 8 12zM150 44v-3" fill="none" stroke="var(--theme)" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="150" y="78" font-weight="700" fill="var(--theme)">Un tiers</text>
+<text x="150" y="96">étranger au</text><text x="150" y="108">contrat, fait</text><text x="150" y="120">imprévisible</text>
+<rect x="204" y="16" width="90" height="118" rx="11" fill="#fff" stroke="var(--theme)" stroke-width="1.5"/>
+<circle cx="249" cy="44" r="14" fill="var(--theme)" opacity=".14"/>
+<path d="M240 48a6 6 0 0 1 2-11 7 7 0 0 1 13-1 5 5 0 0 1 1 12z" fill="none" stroke="var(--theme)" stroke-width="1.5"/>
+<text x="249" y="78" font-weight="700" fill="var(--theme)">Circonstances</text>
+<text x="249" y="96">exceptionnelles</text><text x="249" y="108">et inévitables</text>
+<text x="150" y="152" font-size="8.5" fill="#5C6B74">la preuve est à la charge du professionnel</text>
+</g></svg>`,
+        legende: "Trois portes de sortie, et une seule charge de la preuve : celle du vendeur.",
+        html: `<div class="tab-wrap"><table>
+<tr><th>Cause</th><th>Exemple</th></tr>
+<tr><td>Fait du voyageur</td><td>Le client arrive après l'heure limite d'enregistrement et manque son vol</td></tr>
+<tr><td>Fait d'un tiers étranger à la fourniture des services, imprévisible ou inévitable</td><td>Un vol de bagages commis par un inconnu dans un lieu public</td></tr>
+<tr><td>Circonstances exceptionnelles et inévitables</td><td>Un phénomène naturel soudain qui ferme un aéroport</td></tr>
+</table></div>
+<ul class="points">
+<li>L'exonération peut être <b>totale ou partielle</b> selon la part que la cause a prise dans le dommage.</li>
+<li>C'est au professionnel d'<b>apporter la preuve</b> de la cause qu'il invoque.</li>
+<li>Un prestataire choisi par le vendeur n'est pas un tiers étranger au contrat : sa défaillance n'exonère pas.</li>
+</ul>`
+      }
+    ],
+    retenir: [
+      "Le vendeur d'un forfait est responsable de plein droit de l'exécution des services prévus au contrat.",
+      "Il répond aussi bien des prestations qu'il exécute lui-même que de celles confiées à d'autres prestataires.",
+      "Le voyageur n'a pas à prouver une faute : la mauvaise exécution suffit.",
+      "Trois causes d'exonération : le fait du voyageur, le fait d'un tiers étranger imprévisible ou inévitable, les circonstances exceptionnelles et inévitables.",
+      "L'exonération peut être totale ou partielle, et c'est au professionnel d'en apporter la preuve."
+    ]
+  },
+  cas: {
+    org: "« Alsace Horizons », agence de voyages",
+    contexte: `Agence fictive de Sélestat, Alsace Horizons vend des forfaits de huit jours en Andalousie : vol, autocar, hôtels et guide local. Au retour d'un départ de printemps, quatre clients réclament un dédommagement pour des incidents très différents.`,
+    svg: `<svg viewBox="0 0 300 170" role="img" aria-label="Quatre réclamations et montants demandés">
+<g font-size="9" fill="#243037">
+<text x="8" y="15" font-size="10" font-weight="700" fill="var(--theme)">Montants réclamés (en euros)</text>
+<line x1="38" y1="132" x2="292" y2="132" stroke="#C9BBA6" stroke-width="1.2"/>
+<rect x="52" y="52" width="38" height="80" rx="4" fill="var(--theme)" opacity=".7"/>
+<text x="71" y="46" text-anchor="middle" font-weight="700">480</text><text x="71" y="148" text-anchor="middle">Hôtel</text>
+<rect x="110" y="92" width="38" height="40" rx="4" fill="var(--theme)" opacity=".45"/>
+<text x="129" y="86" text-anchor="middle" font-weight="700">240</text><text x="129" y="148" text-anchor="middle">Retard</text>
+<rect x="168" y="72" width="38" height="60" rx="4" fill="var(--theme)" opacity=".45"/>
+<text x="187" y="66" text-anchor="middle" font-weight="700">360</text><text x="187" y="148" text-anchor="middle">Vol sac</text>
+<rect x="226" y="112" width="38" height="20" rx="4" fill="var(--theme)" opacity=".45"/>
+<text x="245" y="106" text-anchor="middle" font-weight="700">120</text><text x="245" y="148" text-anchor="middle">Excursion</text>
+<text x="150" y="165" text-anchor="middle" font-size="8.5" fill="#5C6B74">total réclamé : 1 200 €</text>
+</g></svg>`,
+    docs: [
+      {
+        titre: "Document 1 — Les quatre réclamations",
+        html: `<p><b>Réclamation A.</b> L'hôtel annoncé en bord de mer a logé la famille dans un établissement situé à sept kilomètres de la plage, moins confortable. L'hôtelier est un partenaire choisi par l'agence.</p>
+<p><b>Réclamation B.</b> Un client s'est présenté avec quarante minutes de retard à l'embarquement, après s'être attardé en ville. Il a dû racheter un billet.</p>
+<p><b>Réclamation C.</b> Un sac a été dérobé par un inconnu lors d'une visite libre sur un marché.</p>
+<p><b>Réclamation D.</b> Une excursion a été annulée à cause d'une tempête exceptionnelle ayant entraîné la fermeture du site par les autorités locales.</p>`
+      },
+      {
+        titre: "Document 2 — Traitement des dossiers",
+        html: `<div class="tab-wrap"><table>
+<tr><th>Dossier</th><th>Montant réclamé</th><th>Part du forfait</th><th>Prix du forfait payé</th></tr>
+<tr><td>A — hébergement</td><td>480 €</td><td>24 %</td><td>2 000 €</td></tr>
+<tr><td>B — vol manqué</td><td>240 €</td><td>12 %</td><td>2 000 €</td></tr>
+<tr><td>C — vol du sac</td><td>360 €</td><td>18 %</td><td>2 000 €</td></tr>
+<tr><td>D — excursion annulée</td><td>120 €</td><td>6 %</td><td>2 000 €</td></tr>
+</table></div>`
+      }
+    ],
+    questions: [
+      {
+        points: 2,
+        enonce: "Rappelez le principe de responsabilité applicable à l'agence et précisez ce que le voyageur doit prouver.",
+        corr: `<p>L'agence vend un forfait : elle est <b>responsable de plein droit</b> de l'exécution de tous les services prévus au contrat, qu'elle les assure elle-même ou qu'elle les confie à des prestataires.</p>
+<p>Le voyageur n'a <b>pas à prouver une faute</b> de l'agence. Il lui suffit d'établir que la prestation annoncée n'a pas été fournie ou l'a été de façon défectueuse. C'est ensuite au professionnel de démontrer qu'il relève d'une cause d'exonération.</p>`
+      },
+      {
+        points: 4,
+        enonce: "Pour chacune des quatre réclamations, indiquez si l'agence peut s'exonérer et sur quel fondement.",
+        corr: `<p><b>A — non.</b> L'hôtelier est un prestataire choisi par l'agence pour exécuter le contrat : ce n'est pas un tiers étranger à la fourniture des services. L'agence doit réparer le défaut de prestation, même si elle se retourne ensuite contre l'hôtelier.</p>
+<p><b>B — oui, exonération totale.</b> Le dommage est imputable au voyageur lui-même, qui ne s'est pas présenté à l'heure.</p>
+<p><b>C — oui.</b> Le vol est commis par un tiers étranger à la fourniture des services, lors d'un moment libre ; le fait présente un caractère imprévisible et inévitable.</p>
+<p><b>D — oui.</b> La tempête et la fermeture décidée par les autorités constituent des circonstances exceptionnelles et inévitables.</p>`
+      },
+      {
+        points: 4,
+        enonce: "Chiffrez la charge restant à l'agence à partir du document 2, puis proposez une réponse commerciale adaptée.",
+        corr: `<p><b>Chiffrage.</b> Sur 1 200 € réclamés, seule la réclamation A engage l'agence, soit <b>480 €</b>, c'est-à-dire 40 % du total réclamé et 24 % du prix d'un forfait. Les 720 € restants relèvent de causes d'exonération.</p>
+<p><b>Réponse commerciale.</b> Indemniser le dossier A sans attendre, en expliquant la différence entre l'hébergement promis et celui fourni, puis se retourner vers l'hôtelier. Pour les trois autres dossiers, répondre par un courrier motivé qui expose la cause d'exonération retenue.</p>
+<p><b>Prolongement.</b> Un geste commercial limité, sous forme d'avoir, reste possible sans valoir reconnaissance de responsabilité ; il préserve la relation client sans fragiliser la position juridique de l'agence.</p>`
+      }
+    ]
+  },
+  qcm: [
+    { q: "La responsabilité de plein droit du vendeur de forfait est posée par l'article :", props: ["L211-16 du Code du tourisme", "L211-2 du Code du tourisme", "L141-2 du Code du tourisme", "L311-1 du Code du tourisme"], bonne: 0,
+      expl: "L'article L211-16 pose la responsabilité de plein droit du vendeur de forfait." },
+    { q: "Le vendeur d'un forfait répond :", props: ["des seules prestations qu'il exécute lui-même", "des prestations exécutées par lui-même comme par ses prestataires", "uniquement du transport", "uniquement si une faute est prouvée"], bonne: 1,
+      expl: "La responsabilité couvre toutes les prestations prévues au contrat, quel que soit l'exécutant." },
+    { q: "Pour obtenir réparation, le voyageur doit prouver :", props: ["la faute personnelle du vendeur", "la mauvaise foi du prestataire", "la mauvaise exécution de la prestation prévue", "l'intention de nuire"], bonne: 2,
+      expl: "La responsabilité est de plein droit : la mauvaise exécution suffit, sans preuve de faute." },
+    { q: "Laquelle de ces causes ne permet pas au vendeur de s'exonérer ?", props: ["Le fait du voyageur", "Des circonstances exceptionnelles et inévitables", "Le fait d'un tiers étranger, imprévisible", "La défaillance d'un prestataire qu'il a choisi"], bonne: 3,
+      expl: "Le prestataire choisi par le vendeur n'est pas un tiers étranger à la fourniture des services." },
+    { q: "L'exonération du professionnel peut être :", props: ["totale ou partielle", "seulement totale", "seulement partielle", "décidée librement par le vendeur"], bonne: 0,
+      expl: "Le code permet au professionnel de s'exonérer de tout ou partie de sa responsabilité." },
+    { q: "Qui doit apporter la preuve de la cause d'exonération ?", props: ["Le voyageur", "L'assureur du voyageur", "Le professionnel", "Le prestataire local"], bonne: 2,
+      expl: "C'est au professionnel d'apporter la preuve de la cause qu'il invoque." }
+  ],
+  vf: [
+    { aff: "La responsabilité de plein droit concerne la vente de forfaits touristiques.", rep: true,
+      expl: "Elle vise le professionnel qui vend un forfait." },
+    { aff: "Le vendeur est exonéré dès qu'un prestataire est à l'origine du dommage.", rep: false,
+      expl: "Le prestataire qu'il a choisi pour exécuter le contrat n'est pas un tiers étranger : la responsabilité du vendeur demeure." },
+    { aff: "Un fait imputable au voyageur peut exonérer le vendeur.", rep: true,
+      expl: "C'est l'une des trois causes d'exonération prévues par le code." },
+    { aff: "Une circonstance exceptionnelle suffit toujours à exonérer, même si elle était évitable.", rep: false,
+      expl: "La circonstance doit être à la fois exceptionnelle et inévitable." },
+    { aff: "Le vendeur qui a indemnisé son client peut ensuite se retourner contre le prestataire défaillant.", rep: true,
+      expl: "Le client a un interlocuteur unique ; le règlement entre professionnels se fait ensuite." }
+  ],
+  flash: [
+    { n: "Responsabilité de plein droit", d: "Le vendeur d'un forfait répond de l'exécution de tous les services du contrat, qu'il les exécute lui-même ou non." },
+    { n: "Article L211-16", d: "Article du Code du tourisme qui pose la responsabilité de plein droit du vendeur de forfait." },
+    { n: "Fait du voyageur", d: "Cause d'exonération : le dommage est imputable au client lui-même." },
+    { n: "Tiers étranger", d: "Personne extérieure à la fourniture des services du contrat ; son fait n'exonère que s'il est imprévisible ou inévitable." },
+    { n: "Circonstances exceptionnelles et inévitables", d: "Événement extérieur et incontrôlable qui empêche l'exécution du contrat et peut exonérer le professionnel." },
+    { n: "Exonération partielle", d: "Décharge limitée de responsabilité, à hauteur de la part prise par la cause invoquée dans le dommage." }
+  ]
+},
+
+/* ====================== CHAPITRE 5 ====================== */
+{
+  id: "ch5",
+  theme: "C",
+  ico: "tampon",
+  titre: "Exercer : libertés européennes et immatriculation",
+  sous: "Du droit d'exercer en Europe au certificat d'Atout France.",
+  cours: {
+    intro: `Vendre des voyages n'est pas une activité libre : il faut y être autorisé. Le droit européen ouvre largement le marché aux opérateurs de l'Union, tandis que le droit français impose une inscription préalable sur un registre national. Ces deux logiques se complètent.`,
+    sections: [
+      {
+        titre: "1. Deux libertés européennes",
+        svg: `<svg viewBox="0 0 300 165" role="img" aria-label="Liberté d'établissement et libre prestation de services">
+<g font-size="9.5" fill="#243037">
+<rect x="6" y="14" width="138" height="138" rx="12" fill="#fff" stroke="var(--theme)" stroke-width="1.5"/>
+<text x="75" y="34" text-anchor="middle" font-weight="700" fill="var(--theme)">Établissement</text>
+<rect x="30" y="46" width="34" height="28" rx="5" fill="var(--theme)" opacity=".2"/>
+<path d="M86 60h24" stroke="var(--theme)" stroke-width="1.8"/><path d="M108 56l8 4-8 4z" fill="var(--theme)"/>
+<rect x="84" y="46" width="0" height="0"/>
+<rect x="30" y="46" width="34" height="28" rx="5" fill="none" stroke="var(--theme)" stroke-width="1.4"/>
+<text x="75" y="96" text-anchor="middle">on s'installe dans</text><text x="75" y="109" text-anchor="middle">un autre État</text>
+<text x="75" y="130" text-anchor="middle">règles du pays</text><text x="75" y="143" text-anchor="middle">d'installation</text>
+<rect x="156" y="14" width="138" height="138" rx="12" fill="#fff" stroke="var(--theme)" stroke-width="1.5"/>
+<text x="225" y="34" text-anchor="middle" font-weight="700" fill="var(--theme)">Prestation</text>
+<circle cx="200" cy="60" r="13" fill="var(--theme)" opacity=".2"/>
+<path d="M218 60h26" stroke="var(--theme)" stroke-width="1.8" stroke-dasharray="4 3"/><path d="M242 56l8 4-8 4z" fill="var(--theme)"/>
+<text x="225" y="96" text-anchor="middle">on vend depuis</text><text x="225" y="109" text-anchor="middle">son pays</text>
+<text x="225" y="130" text-anchor="middle">mêmes conditions</text><text x="225" y="143" text-anchor="middle">que les locaux</text>
+</g></svg>`,
+        legende: "S'installer ailleurs, ou vendre ailleurs sans s'y installer.",
+        html: `<div class="tab-wrap"><table>
+<tr><th></th><th>Liberté d'établissement</th><th>Libre prestation de services</th></tr>
+<tr><td>Principe</td><td>Exercer son activité dans un autre État membre que le sien</td><td>Offrir ses services dans un autre État membre sans s'y installer</td></tr>
+<tr><td>Qui</td><td>Personne physique ou morale établie dans l'UE ou l'EEE</td><td>Personne physique ou morale légalement établie dans un État membre</td></tr>
+<tr><td>Règles à respecter</td><td>Celles que l'État d'accueil impose à ses propres ressortissants</td><td>Les mêmes conditions que celles imposées aux ressortissants de cet État</td></tr>
+</table></div>
+<ul class="points">
+<li>L'EEE comprend les États de l'Union européenne ainsi que l'Islande, le Liechtenstein et la Norvège.</li>
+<li>Dans les deux cas, l'idée est la même : pas de discrimination entre l'opérateur étranger et l'opérateur local.</li>
+</ul>`
+      },
+      {
+        titre: "2. L'immatriculation auprès d'Atout France",
+        svg: `<svg viewBox="0 0 300 200" role="img" aria-label="Étapes de l'immatriculation">
+<g font-size="9.5" fill="#243037">
+<rect x="18" y="8" width="264" height="32" rx="9" fill="var(--theme)" opacity=".12"/>
+<text x="150" y="22" text-anchor="middle" font-weight="700" fill="var(--theme)">1. Conditions préalables</text>
+<text x="150" y="34" text-anchor="middle" font-size="8.5">statut juridique + garantie financière + assurance RCP</text>
+<path d="M150 40v12" stroke="var(--theme)" stroke-width="2"/><path d="M146 50l4 6 4-6z" fill="var(--theme)"/>
+<rect x="18" y="56" width="264" height="30" rx="9" fill="#fff" stroke="var(--theme)" stroke-width="1.5"/>
+<text x="150" y="70" text-anchor="middle" font-weight="700">2. Demande en ligne</text>
+<text x="150" y="82" text-anchor="middle" font-size="8.5">dépôt du dossier et paiement des frais</text>
+<path d="M150 86v12" stroke="var(--theme)" stroke-width="2"/><path d="M146 96l4 6 4-6z" fill="var(--theme)"/>
+<rect x="18" y="102" width="264" height="30" rx="9" fill="#fff" stroke="var(--theme)" stroke-width="1.5"/>
+<text x="150" y="116" text-anchor="middle" font-weight="700">3. Examen par la commission</text>
+<text x="150" y="128" text-anchor="middle" font-size="8.5">récépissé par courriel, décision sous un mois</text>
+<path d="M150 132v10M78 142h144M78 142v10M222 142v10" stroke="var(--theme)" stroke-width="1.5" fill="none"/>
+<rect x="14" y="152" width="128" height="40" rx="9" fill="#eaf6ed" stroke="#2f9e44" stroke-width="1.4"/>
+<text x="78" y="168" text-anchor="middle" font-weight="700" fill="#1c6b2b">Décision positive</text>
+<text x="78" y="182" text-anchor="middle" font-size="8.5">certificat valable 3 ans</text>
+<rect x="158" y="152" width="128" height="40" rx="9" fill="#fdecec" stroke="#d62828" stroke-width="1.4"/>
+<text x="222" y="168" text-anchor="middle" font-weight="700" fill="#8c1414">Décision négative</text>
+<text x="222" y="182" text-anchor="middle" font-size="8.5">motivée, courrier recommandé</text>
+</g></svg>`,
+        legende: "Un parcours en trois étapes, deux issues possibles.",
+        html: `<ul class="points">
+<li>Toutes les activités de vente de voyages relèvent d'un <b>régime unique d'immatriculation</b>, sur le registre des opérateurs de voyages et de séjours.</li>
+<li>Le registre est tenu par <b>Atout France</b>, agence de développement touristique de la France.</li>
+<li>La procédure vise les opérateurs <b>établis en France ou souhaitant s'y établir</b>. Un opérateur européen qui intervient en libre prestation de services relève d'une simple déclaration.</li>
+<li>Décision positive : certificat reçu par courrier, <b>valable trois ans</b>, portant le numéro d'immatriculation et la date d'enregistrement. Décision négative : décision motivée, adressée par lettre recommandée avec accusé de réception.</li>
+</ul>
+<div class="cadre-formule"><div class="cf-titre">Qui doit s'immatriculer</div>
+Toute personne physique ou morale qui élabore ou vend, dans le cadre de son activité : des <b>forfaits touristiques</b> ; des <b>services de voyage</b> (transport, hébergement, location de voiture ou autre service qu'elle ne produit pas elle-même) ; des <b>prestations de voyage liées</b>.</div>
+<p class="legende">Les frais de dossier sont fixés par arrêté et révisés périodiquement : ils s'élèvent à 295 € par demande d'immatriculation ou de renouvellement depuis l'arrêté du 20 février 2026.</p>`
+      }
+    ],
+    retenir: [
+      "Liberté d'établissement : s'installer et exercer dans un autre État de l'UE ou de l'EEE, en respectant les règles du pays d'accueil.",
+      "Libre prestation de services : offrir ses services dans un autre État membre sans s'y établir, aux mêmes conditions que les opérateurs locaux.",
+      "L'immatriculation auprès d'Atout France est obligatoire pour exercer en France : elle vaut autorisation d'exercer.",
+      "Doivent s'immatriculer les vendeurs de forfaits, de services de voyage non produits par eux-mêmes et de prestations de voyage liées.",
+      "Le certificat d'immatriculation est valable trois ans ; la décision négative est motivée et notifiée par lettre recommandée."
+    ]
+  },
+  cas: {
+    org: "« Rhein Reisen », agence allemande",
+    contexte: `Agence fictive établie à Fribourg-en-Brisgau, Rhein Reisen vend des circuits œnologiques. Elle envisage deux scénarios pour se développer côté français et demande une note comparative.`,
+    svg: `<svg viewBox="0 0 300 170" role="img" aria-label="Deux scénarios de développement">
+<g font-size="9.5" fill="#243037">
+<rect x="6" y="12" width="136" height="148" rx="12" fill="#fff" stroke="var(--theme)" stroke-width="1.5"/>
+<text x="74" y="32" text-anchor="middle" font-weight="700" fill="var(--theme)">Scénario 1</text>
+<rect x="46" y="44" width="56" height="34" rx="6" fill="var(--theme)" opacity=".16"/>
+<text x="74" y="66" text-anchor="middle">Bureau à</text>
+<text x="74" y="96" text-anchor="middle">Colmar, équipe</text><text x="74" y="109" text-anchor="middle">de 3 salariés,</text><text x="74" y="122" text-anchor="middle">société de droit</text><text x="74" y="135" text-anchor="middle">français</text>
+<rect x="158" y="12" width="136" height="148" rx="12" fill="#fff" stroke="var(--theme)" stroke-width="1.5"/>
+<text x="226" y="32" text-anchor="middle" font-weight="700" fill="var(--theme)">Scénario 2</text>
+<circle cx="226" cy="61" r="17" fill="var(--theme)" opacity=".16"/>
+<text x="226" y="96" text-anchor="middle">Vente depuis</text><text x="226" y="109" text-anchor="middle">Fribourg, site</text><text x="226" y="122" text-anchor="middle">en français,</text><text x="226" y="135" text-anchor="middle">aucun bureau</text>
+</g></svg>`,
+    docs: [
+      {
+        titre: "Document 1 — Les deux scénarios",
+        html: `<p><b>Scénario 1.</b> Créer une société de droit français à Colmar, avec trois salariés, pour concevoir et vendre des circuits au départ de la France.</p>
+<p><b>Scénario 2.</b> Conserver la structure allemande, vendre depuis Fribourg à une clientèle française via un site traduit, sans aucun établissement en France.</p>`
+      },
+      {
+        titre: "Document 2 — Comparatif prévisionnel sur trois ans",
+        html: `<div class="tab-wrap"><table>
+<tr><th>Élément</th><th>Scénario 1</th><th>Scénario 2</th></tr>
+<tr><td>Clients français attendus (an 3)</td><td>1 450</td><td>620</td></tr>
+<tr><td>Chiffre d'affaires France (an 3)</td><td>1 160 000 €</td><td>434 000 €</td></tr>
+<tr><td>Panier moyen</td><td>800 €</td><td>700 €</td></tr>
+<tr><td>Coûts fixes annuels en France</td><td>210 000 €</td><td>0 €</td></tr>
+</table></div>`
+      }
+    ],
+    questions: [
+      {
+        points: 3,
+        enonce: "Identifiez la liberté européenne mobilisée dans chaque scénario et précisez les règles que l'agence doit respecter.",
+        corr: `<p><b>Scénario 1 : liberté d'établissement.</b> L'agence s'installe durablement dans un autre État membre. Elle doit respecter les conditions que la France impose à ses propres ressortissants pour exercer cette activité.</p>
+<p><b>Scénario 2 : libre prestation de services.</b> L'agence reste établie en Allemagne et offre ses services en France. Elle est soumise aux mêmes conditions que celles imposées aux opérateurs français, sans pour autant s'établir sur le territoire.</p>`
+      },
+      {
+        points: 3,
+        enonce: "Dans le scénario 1, décrivez la démarche à suivre pour obtenir le droit d'exercer en France et la durée de l'autorisation obtenue.",
+        corr: `<p><b>Étape 1.</b> Disposer d'un statut juridique régulier, puis souscrire une garantie financière et une assurance de responsabilité civile professionnelle, et fournir les attestations correspondantes.</p>
+<p><b>Étape 2.</b> Déposer la demande d'immatriculation en ligne auprès d'Atout France, qui tient le registre des opérateurs de voyages et de séjours, et acquitter les frais de dossier.</p>
+<p><b>Étape 3.</b> Après récépissé envoyé par courriel, une commission examine le dossier et statue dans un délai d'un mois.</p>
+<p><b>Issue.</b> En cas de décision favorable, l'agence reçoit un certificat portant son numéro d'immatriculation et la date d'enregistrement, <b>valable trois ans</b>. En cas de refus, la décision est motivée et notifiée par lettre recommandée avec accusé de réception.</p>`
+      },
+      {
+        points: 4,
+        enonce: "À partir du document 2, comparez les deux scénarios sur le plan économique, puis formulez une recommandation argumentée.",
+        corr: `<p><b>Calculs.</b> Scénario 1 : 1 160 000 € de chiffre d'affaires moins 210 000 € de coûts fixes, soit 950 000 € de marge avant autres charges. Scénario 2 : 434 000 € sans coûts fixes en France. L'écart de marge est d'environ 516 000 € en faveur du scénario 1. Le scénario 1 attire aussi plus du double de clients et un panier moyen supérieur de 100 €.</p>
+<p><b>Limites.</b> Le scénario 1 suppose un investissement et des charges permanentes, donc un risque plus élevé si les prévisions ne se réalisent pas. Le scénario 2 reste très souple.</p>
+<p><b>Recommandation.</b> Commencer par le scénario 2 pour tester le marché français à faible risque, puis basculer vers l'établissement à Colmar une fois le volume confirmé. Dans les deux cas, l'agence doit se mettre en conformité avec les obligations françaises avant la première vente.</p>`
+      }
+    ]
+  },
+  qcm: [
+    { q: "Qui tient le registre des opérateurs de voyages et de séjours ?", props: ["La chambre de commerce", "Atout France", "Le ministère du Tourisme", "L'APST"], bonne: 1,
+      expl: "La tenue du registre est confiée à Atout France, agence de développement touristique de la France." },
+    { q: "Le certificat d'immatriculation est valable :", props: ["un an", "deux ans", "trois ans", "cinq ans"], bonne: 2,
+      expl: "Le certificat est valable trois ans et porte le numéro d'immatriculation et la date d'enregistrement." },
+    { q: "La liberté d'établissement permet à un opérateur de l'UE ou de l'EEE :", props: ["d'exercer dans un autre État membre en respectant les règles de l'État d'installation", "d'exercer partout sans aucune formalité", "de vendre uniquement dans son pays d'origine", "d'être dispensé d'assurance"], bonne: 0,
+      expl: "L'opérateur exerce dans un autre État membre, aux conditions imposées par cet État à ses propres ressortissants." },
+    { q: "En cas de refus d'immatriculation, la décision est :", props: ["communiquée oralement", "publiée au registre", "transmise par simple courriel", "motivée et envoyée en recommandé avec accusé de réception"], bonne: 3,
+      expl: "La décision négative doit être motivée et notifiée par lettre recommandée avec accusé de réception." },
+    { q: "Avant de déposer sa demande, l'opérateur doit justifier :", props: ["d'un diplôme du tourisme", "d'une garantie financière et d'une assurance de responsabilité civile professionnelle", "d'un local commercial", "d'un chiffre d'affaires minimum"], bonne: 1,
+      expl: "Les deux attestations sont des conditions préalables à l'immatriculation." },
+    { q: "La procédure d'immatriculation française s'applique :", props: ["à tous les opérateurs européens sans exception", "aux seuls tour-opérateurs", "aux opérateurs établis en France ou souhaitant s'y établir", "aux seules entreprises de plus de dix salariés"], bonne: 2,
+      expl: "Les opérateurs européens intervenant en libre prestation de services relèvent d'une simple déclaration, non de l'immatriculation." }
+  ],
+  vf: [
+    { aff: "L'immatriculation est obligatoire pour vendre des forfaits en France.", rep: true,
+      expl: "Elle conditionne le droit d'exercer l'activité d'opérateur de voyages et de séjours." },
+    { aff: "La libre prestation de services suppose d'ouvrir un établissement dans le pays où l'on vend.", rep: false,
+      expl: "C'est précisément l'inverse : l'opérateur vend sans s'établir dans cet État." },
+    { aff: "Un vendeur de prestations de voyage liées doit s'immatriculer.", rep: true,
+      expl: "Forfaits, services de voyage non produits par soi et PVL entraînent l'obligation d'immatriculation." },
+    { aff: "La commission se prononce dans un délai d'un mois après le dépôt du dossier.", rep: true,
+      expl: "Le demandeur reçoit un récépissé par courriel, puis une décision sous un mois." },
+    { aff: "Le numéro d'immatriculation peut être cédé avec le fonds de commerce.", rep: false,
+      expl: "L'immatriculation est attachée à une structure juridique déterminée : un changement de structure impose une nouvelle demande." }
+  ],
+  flash: [
+    { n: "Liberté d'établissement", d: "Droit pour un opérateur de l'UE ou de l'EEE d'exercer son activité dans un autre État membre, aux conditions imposées aux ressortissants de cet État." },
+    { n: "Libre prestation de services", d: "Droit d'offrir ses services dans un autre État membre sans s'y établir, aux mêmes conditions que les opérateurs locaux." },
+    { n: "EEE", d: "Espace économique européen : les États de l'Union européenne auxquels s'ajoutent l'Islande, le Liechtenstein et la Norvège." },
+    { n: "Atout France", d: "Agence de développement touristique de la France, chargée de tenir le registre des opérateurs de voyages et de séjours." },
+    { n: "Immatriculation", d: "Inscription obligatoire au registre national qui autorise à exercer l'activité d'opérateur de voyages et de séjours en France." },
+    { n: "Certificat d'immatriculation", d: "Document valable trois ans portant le numéro d'immatriculation et la date d'enregistrement de l'opérateur." }
+  ]
+},
+
+/* ====================== CHAPITRE 6 ====================== */
+{
+  id: "ch6",
+  theme: "C",
+  ico: "coffre",
+  titre: "Garantie financière et assurance RC professionnelle",
+  sous: "Les deux protections exigées avant d'exercer.",
+  cours: {
+    intro: `Deux contrats conditionnent l'immatriculation d'un opérateur de voyages. Le premier protège l'argent des clients si l'entreprise fait faillite. Le second protège l'entreprise et les victimes lorsqu'une faute est commise dans l'exercice de l'activité. Les confondre est l'erreur classique.`,
+    sections: [
+      {
+        titre: "1. La garantie financière",
+        svg: `<svg viewBox="0 0 300 175" role="img" aria-label="Rôle de la garantie financière">
+<g font-size="9.5" fill="#243037">
+<rect x="96" y="10" width="108" height="36" rx="10" fill="var(--theme)" opacity=".16"/>
+<text x="150" y="26" text-anchor="middle" font-weight="700" fill="var(--theme)">Garantie</text>
+<text x="150" y="39" text-anchor="middle" font-weight="700" fill="var(--theme)">financière</text>
+<text x="150" y="60" text-anchor="middle" font-size="8.5" fill="#5C6B74">déclenchée en cas d'insolvabilité</text>
+<path d="M150 64v10M70 74h160M70 74v12M230 74v12" stroke="var(--theme)" stroke-width="1.6" fill="none"/>
+<rect x="10" y="86" width="120" height="58" rx="10" fill="#fff" stroke="var(--theme)" stroke-width="1.5"/>
+<text x="70" y="106" text-anchor="middle" font-weight="700">Remboursement</text>
+<text x="70" y="122" text-anchor="middle">des sommes versées</text><text x="70" y="135" text-anchor="middle">pour des prestations</text>
+<rect x="170" y="86" width="120" height="58" rx="10" fill="#fff" stroke="var(--theme)" stroke-width="1.5"/>
+<text x="230" y="106" text-anchor="middle" font-weight="700">Rapatriement</text>
+<text x="230" y="122" text-anchor="middle">si un vol est inclus</text><text x="230" y="135" text-anchor="middle">dans la prestation</text>
+<text x="150" y="163" text-anchor="middle" font-size="8.5" fill="#8c1414">le vol sec n'est pas couvert</text>
+</g></svg>`,
+        legende: "Elle protège le client, pas l'entreprise.",
+        html: `<ul class="points">
+<li><b>Objet</b> : garantir les fonds versés par les clients en cas d'insolvabilité de l'opérateur.</li>
+<li><b>Ce qu'elle rembourse</b> : les sommes payées pour des prestations prévues au contrat et non réalisées ; les frais de rapatriement des voyageurs lorsqu'un vol est inclus dans la prestation vendue, le vol sec étant exclu.</li>
+<li><b>Où la souscrire</b> : auprès d'un organisme de garantie collective, comme l'APST, ou auprès d'un organisme d'assurance établi dans l'UE ou l'EEE.</li>
+<li><b>Montant</b> : depuis le 1<sup>er</sup> janvier 2016, la garantie est illimitée et couvre 100 % des fonds déposés par les clients.</li>
+</ul>
+<div class="cadre-formule"><div class="cf-titre">Ce qui fait varier le prix de la caution</div>
+L'état et la qualité des <b>bilans financiers</b> des années précédentes ; l'<b>expérience</b> de l'agent de voyages ; les <b>types d'activités</b> exercées.</div>`
+      },
+      {
+        titre: "2. L'assurance de responsabilité civile professionnelle",
+        svg: `<svg viewBox="0 0 300 170" role="img" aria-label="Dommages couverts par la RC professionnelle">
+<g font-size="9.5" fill="#243037" text-anchor="middle">
+<path d="M150 8l34 12v26c0 20-14 30-34 36-20-6-34-16-34-36V20z" fill="var(--theme)" opacity=".14"/>
+<path d="M150 8l34 12v26c0 20-14 30-34 36-20-6-34-16-34-36V20z" fill="none" stroke="var(--theme)" stroke-width="1.6"/>
+<text x="150" y="52" font-weight="700" fill="var(--theme)" font-size="9">RC PRO</text>
+<path d="M150 84v10M58 94h184M58 94v10M150 94v10M242 94v10" stroke="var(--theme)" stroke-width="1.5" fill="none"/>
+<rect x="10" y="104" width="94" height="42" rx="9" fill="#fff" stroke="var(--theme)" stroke-width="1.4"/>
+<text x="57" y="123" font-weight="700">Corporels</text><text x="57" y="137" font-size="8.5">atteinte aux personnes</text>
+<rect x="106" y="104" width="88" height="42" rx="9" fill="#fff" stroke="var(--theme)" stroke-width="1.4"/>
+<text x="150" y="123" font-weight="700">Matériels</text><text x="150" y="137" font-size="8.5">biens endommagés</text>
+<rect x="196" y="104" width="94" height="42" rx="9" fill="#fff" stroke="var(--theme)" stroke-width="1.4"/>
+<text x="243" y="123" font-weight="700">Immatériels</text><text x="243" y="137" font-size="8.5">pertes financières</text>
+</g></svg>`,
+        legende: "Trois catégories de dommages, une même assurance.",
+        html: `<ul class="points">
+<li><b>Objet</b> : protéger l'opérateur des conséquences pécuniaires d'une faute commise dans l'exercice de son activité et qui engage sa responsabilité.</li>
+<li><b>Risques couverts</b> : fautes professionnelles, erreurs ou omissions, perte de données, informations erronées.</li>
+<li><b>Quand elle intervient</b> : lorsque la responsabilité de l'opérateur, d'un de ses employés, d'un de ses prestataires ou de son matériel est directement engagée.</li>
+<li><b>Dommages réparés</b> : corporels, matériels et immatériels, subis par une personne physique ou morale.</li>
+<li><b>Prix</b> : il varie selon le secteur d'activité et le chiffre d'affaires, la taille de l'entreprise, les risques encourus et les garanties choisies.</li>
+</ul>
+<div class="tab-wrap"><table>
+<tr><th></th><th>Garantie financière</th><th>Assurance RC professionnelle</th></tr>
+<tr><td>Qui est protégé</td><td>le client</td><td>la victime et l'opérateur</td></tr>
+<tr><td>Événement déclencheur</td><td>insolvabilité de l'opérateur</td><td>faute engageant sa responsabilité</td></tr>
+<tr><td>Effet</td><td>remboursement et rapatriement</td><td>prise en charge des conséquences financières</td></tr>
+</table></div>`
+      }
+    ],
+    retenir: [
+      "Garantie financière et assurance de responsabilité civile professionnelle sont toutes deux obligatoires pour obtenir l'immatriculation.",
+      "La garantie financière joue en cas d'insolvabilité : elle rembourse les sommes versées pour des prestations non réalisées.",
+      "Elle couvre aussi le rapatriement des voyageurs lorsqu'un vol est inclus dans la prestation vendue, mais pas le vol sec.",
+      "Elle se souscrit auprès d'un organisme de garantie collective, comme l'APST, ou d'un organisme d'assurance établi dans l'UE ou l'EEE ; depuis 2016 elle couvre 100 % des fonds déposés.",
+      "L'assurance RC professionnelle couvre les fautes, erreurs, omissions et pertes de données, pour des dommages corporels, matériels ou immatériels."
+    ]
+  },
+  cas: {
+    org: "« Ill & Vignes Voyages », jeune agence réceptive",
+    contexte: `Agence fictive créée à Obernai, Ill & Vignes Voyages vend des séjours œnotouristiques à une clientèle internationale. Deux incidents survenus la même année obligent la gérante à expliquer à son associé quelle protection joue dans chaque cas.`,
+    svg: `<svg viewBox="0 0 300 175" role="img" aria-label="Deux incidents et leur couverture">
+<g font-size="9" fill="#243037">
+<text x="8" y="15" font-size="10" font-weight="700" fill="var(--theme)">Coût des deux incidents (en euros)</text>
+<line x1="40" y1="134" x2="292" y2="134" stroke="#C9BBA6" stroke-width="1.2"/>
+<rect x="66" y="44" width="52" height="90" rx="5" fill="var(--theme)" opacity=".65"/>
+<text x="92" y="38" text-anchor="middle" font-weight="700">46 000</text>
+<text x="92" y="150" text-anchor="middle">Incident 1</text><text x="92" y="162" text-anchor="middle" font-size="8">acomptes clients</text>
+<rect x="186" y="98" width="52" height="36" rx="5" fill="#E8762C" opacity=".75"/>
+<text x="212" y="92" text-anchor="middle" font-weight="700">18 500</text>
+<text x="212" y="150" text-anchor="middle">Incident 2</text><text x="212" y="162" text-anchor="middle" font-size="8">erreur de réservation</text>
+</g></svg>`,
+    docs: [
+      {
+        titre: "Document 1 — Les deux incidents",
+        html: `<p><b>Incident 1.</b> Un réceptif partenaire a cessé son activité ; parallèlement, l'agence traverse une grave difficulté de trésorerie et se trouve en cessation de paiements. Trente-huit clients ont déjà versé des acomptes pour des séjours prévus au printemps, dont onze sont sur place et doivent rentrer.</p>
+<p><b>Incident 2.</b> Un conseiller a confondu deux dates et réservé un hébergement pour le mauvais week-end. Le groupe a dû être relogé en urgence dans un établissement plus cher et une famille a perdu une journée de visite déjà payée.</p>`
+      },
+      {
+        titre: "Document 2 — Chiffrage des conséquences (en euros)",
+        html: `<div class="tab-wrap"><table>
+<tr><th>Poste</th><th>Incident 1</th><th>Incident 2</th></tr>
+<tr><td>Acomptes versés par les clients</td><td>39 400</td><td>—</td></tr>
+<tr><td>Rapatriement des clients sur place</td><td>6 600</td><td>—</td></tr>
+<tr><td>Surcoût d'hébergement</td><td>—</td><td>14 200</td></tr>
+<tr><td>Prestations perdues à rembourser</td><td>—</td><td>4 300</td></tr>
+<tr><td><b>Total</b></td><td><b>46 000</b></td><td><b>18 500</b></td></tr>
+</table></div>`
+      }
+    ],
+    questions: [
+      {
+        points: 2,
+        enonce: "Quelle protection joue pour l'incident 1 ? Précisez ce qu'elle prend en charge.",
+        corr: `<p><b>La garantie financière.</b> Elle se déclenche en cas d'insolvabilité de l'opérateur.</p>
+<p>Elle prend en charge le remboursement des <b>39 400 €</b> d'acomptes versés pour des prestations non réalisées et prévues au contrat, ainsi que les <b>6 600 €</b> de rapatriement des voyageurs sur place, dès lors qu'un vol est inclus dans la prestation vendue. Soit 46 000 € au total.</p>`
+      },
+      {
+        points: 3,
+        enonce: "Quelle protection joue pour l'incident 2 ? Justifiez en identifiant le risque concerné.",
+        corr: `<p><b>L'assurance de responsabilité civile professionnelle.</b> L'agence est en activité normale : il n'y a aucune insolvabilité, donc la garantie financière n'a pas lieu de jouer.</p>
+<p>Le risque en cause est une <b>faute professionnelle</b>, plus précisément une erreur commise par un salarié dans l'exercice de ses fonctions. L'assurance intervient lorsque la responsabilité de l'opérateur ou d'un de ses employés est directement engagée.</p>
+<p>Le surcoût d'hébergement et les prestations perdues, soit 18 500 €, correspondent à des dommages matériels et immatériels subis par les clients.</p>`
+      },
+      {
+        points: 4,
+        enonce: "Rédigez une courte note pour l'associé qui distingue les deux protections et explique ce qui fait varier leur coût.",
+        corr: `<p><b>Deux logiques différentes.</b> La garantie financière protège l'argent des clients lorsque l'entreprise ne peut plus faire face : elle couvre le remboursement des sommes versées et le rapatriement. L'assurance de responsabilité civile professionnelle protège contre les conséquences pécuniaires d'une faute commise en activité : erreur, omission, information erronée ou perte de données.</p>
+<p><b>Deux événements déclencheurs.</b> D'un côté l'insolvabilité, de l'autre la faute. Les deux contrats sont obligatoires et leurs attestations conditionnent l'immatriculation.</p>
+<p><b>Ce qui fait varier le coût.</b> Pour la garantie financière : la qualité des bilans des exercices précédents, l'expérience de l'agent de voyages et les types d'activités exercées. Pour l'assurance : le secteur et le chiffre d'affaires, la taille de l'entreprise, les risques encourus et les garanties retenues.</p>
+<p><b>Ordre de grandeur.</b> L'incident 1 pèse 46 000 €, soit deux fois et demie l'incident 2 : un sinistre d'insolvabilité touche tous les dossiers en cours, là où une erreur ne touche qu'un groupe.</p>`
+      }
+    ]
+  },
+  qcm: [
+    { q: "Quand la garantie financière est-elle mobilisée ?", props: ["À chaque réclamation client", "En cas d'insolvabilité de l'opérateur", "En cas de retard d'avion", "À la clôture de chaque exercice"], bonne: 1,
+      expl: "Elle garantit les fonds versés par les clients si l'opérateur devient insolvable." },
+    { q: "Lequel de ces organismes peut délivrer une garantie financière ?", props: ["Un organisme de garantie collective comme l'APST", "Une chambre de métiers", "Un office de tourisme", "Un comité régional du tourisme"], bonne: 0,
+      expl: "La garantie se souscrit auprès d'un organisme de garantie collective ou d'un organisme d'assurance établi dans l'UE ou l'EEE." },
+    { q: "Le rapatriement des voyageurs est couvert par la garantie financière :", props: ["dans tous les cas", "jamais", "lorsqu'un vol est inclus dans la prestation vendue", "uniquement hors Union européenne"], bonne: 2,
+      expl: "Le rapatriement est couvert si un vol est inclus dans la prestation ; le vol sec est exclu." },
+    { q: "Depuis le 1er janvier 2016, la garantie financière doit couvrir :", props: ["50 % des fonds déposés", "75 % des fonds déposés", "le montant du capital social", "100 % des fonds déposés par les clients"], bonne: 3,
+      expl: "Le décret entré en vigueur à cette date impose une garantie illimitée, couvrant l'intégralité des fonds déposés." },
+    { q: "L'assurance de responsabilité civile professionnelle couvre notamment :", props: ["la faillite de l'opérateur", "les erreurs, omissions et informations erronées", "les impayés des clients", "le vol du matériel informatique"], bonne: 1,
+      expl: "Elle couvre les fautes professionnelles, erreurs ou omissions, pertes de données et informations erronées." },
+    { q: "Les dommages réparés par la RC professionnelle sont :", props: ["corporels uniquement", "matériels uniquement", "corporels, matériels et immatériels", "immatériels uniquement"], bonne: 2,
+      expl: "Les trois catégories de dommages sont visées." }
+  ],
+  vf: [
+    { aff: "La garantie financière et l'assurance RC professionnelle sont toutes deux exigées pour l'immatriculation.", rep: true,
+      expl: "Les deux attestations figurent parmi les pièces à fournir." },
+    { aff: "La garantie financière rembourse les prestations déjà exécutées.", rep: false,
+      expl: "Elle vise les sommes versées pour des prestations prévues au contrat et non réalisées." },
+    { aff: "Le vol sec ouvre droit à la prise en charge des frais de rapatriement par la garantie financière.", rep: false,
+      expl: "Le vol sec est expressément exclu de cette prise en charge." },
+    { aff: "Le prix de la garantie tient compte des bilans des années précédentes et de l'expérience de l'agent de voyages.", rep: true,
+      expl: "Le garant apprécie aussi les types d'activités exercées." },
+    { aff: "L'assurance RC professionnelle peut intervenir lorsque la faute vient d'un salarié de l'agence.", rep: true,
+      expl: "Elle joue quand la responsabilité de l'opérateur, d'un employé, d'un prestataire ou de son matériel est engagée." }
+  ],
+  flash: [
+    { n: "Garantie financière", d: "Engagement qui garantit les fonds versés par les clients en cas d'insolvabilité de l'opérateur de voyages." },
+    { n: "APST", d: "Association professionnelle de solidarité du tourisme : organisme de garantie collective auprès duquel un opérateur peut se garantir." },
+    { n: "Garantie illimitée", d: "Depuis le 1er janvier 2016, la garantie doit couvrir 100 % des fonds déposés par les clients." },
+    { n: "Vol sec", d: "Billet d'avion vendu seul : les frais de rapatriement ne sont alors pas couverts par la garantie financière." },
+    { n: "RC professionnelle", d: "Assurance qui couvre les conséquences pécuniaires d'une faute commise par l'opérateur dans l'exercice de son activité." },
+    { n: "Dommage immatériel", d: "Préjudice financier sans atteinte aux personnes ni aux biens, par exemple une prestation perdue." }
+  ]
+}
+
+];
+/* ============================================================
+   MOTEUR — générique : aucune référence à un chapitre précis.
+   ============================================================ */
+(function () {
+  "use strict";
+
+  var CLE = "revbts-reglementation-v1";
+  var ONGLETS = [
+    { id: "cours", nom: "Cours" },
+    { id: "cas", nom: "Cas BAC" },
+    { id: "qcm", nom: "QCM" },
+    { id: "vf", nom: "Vrai / Faux" },
+    { id: "flash", nom: "Flashcards" }
+  ];
+  var LETTRES = ["A", "B", "C", "D", "E", "F"];
+  var A_VALIDER = ["qcm", "vf", "flash"];
+
+  var app = document.getElementById("app");
+  var jauge = document.getElementById("jauge");
+  var progTxt = document.getElementById("progTxt");
+
+  /* ---------- progression ---------- */
+  var PROG = {};
+  function lireProg() {
+    try {
+      var brut = window.localStorage.getItem(CLE);
+      PROG = brut ? JSON.parse(brut) : {};
+    } catch (e) { PROG = {}; }
+    if (!PROG || typeof PROG !== "object") PROG = {};
+  }
+  function ecrireProg() {
+    try { window.localStorage.setItem(CLE, JSON.stringify(PROG)); } catch (e) {}
+  }
+  function etatChap(id) {
+    var e = PROG[id];
+    if (!e || typeof e !== "object") { e = {}; PROG[id] = e; }
+    return e;
+  }
+  function marquerFait(id, partie) {
+    var e = etatChap(id);
+    if (!e[partie]) { e[partie] = true; ecrireProg(); }
+  }
+  function chapValide(id) {
+    var e = etatChap(id);
+    return A_VALIDER.every(function (p) { return !!e[p]; });
+  }
+
+  /* ---------- réponses de la session ---------- */
+  var ETAT = {};
+  function etatRep(chapId, type) {
+    if (!ETAT[chapId]) ETAT[chapId] = {};
+    if (!ETAT[chapId][type]) ETAT[chapId][type] = {};
+    return ETAT[chapId][type];
+  }
+
+  /* ---------- utilitaires ---------- */
+  function theme(id) {
+    for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === id) return THEMES[i];
+    return THEMES[0];
+  }
+  function chapitre(id) {
+    for (var i = 0; i < CHAPITRES.length; i++) if (CHAPITRES[i].id === id) return CHAPITRES[i];
+    return null;
+  }
+  function el(tag, classe, html) {
+    var n = document.createElement(tag);
+    if (classe) n.className = classe;
+    if (html !== undefined) n.innerHTML = html;
+    return n;
+  }
+  function majJauge() {
+    var total = CHAPITRES.length;
+    var faits = CHAPITRES.filter(function (c) { return chapValide(c.id); }).length;
+    var pct = total ? Math.round((faits / total) * 100) : 0;
+    jauge.style.width = pct + "%";
+    progTxt.textContent = faits + (faits > 1 ? " chapitres validés" : " chapitre validé") +
+      " sur " + total + " · " + pct + " %";
+  }
+
+  /* ---------- accueil ---------- */
+  function vueAccueil() {
+    app.innerHTML = "";
+    document.documentElement.style.setProperty("--theme", "#16697A");
+    THEMES.forEach(function (t) {
+      var liste = CHAPITRES.filter(function (c) { return c.theme === t.id; });
+      if (!liste.length) return;
+      var bloc = el("section", "theme-bloc");
+      var titre = el("div", "theme-titre");
+      var past = el("span", "theme-pastille");
+      past.style.background = t.couleur;
+      titre.appendChild(past);
+      titre.appendChild(document.createTextNode(t.nom));
+      bloc.appendChild(titre);
+
+      liste.forEach(function (c) {
+        var num = CHAPITRES.indexOf(c) + 1;
+        var e = etatChap(c.id);
+        var valide = chapValide(c.id);
+        var carte = el("button", "carte-chap");
+        carte.style.setProperty("--theme", t.couleur);
+        carte.type = "button";
+        carte.setAttribute("data-chap", c.id);
+        carte.innerHTML =
+          '<span class="haut"><span class="ico">' + (ICO[c.ico] || "") + '</span>' +
+          '<span><span class="num">Chapitre ' + num + '</span>' +
+          '<span class="tit" style="display:block">' + c.titre + '</span>' +
+          '<span class="sous" style="display:block">' + c.sous + '</span></span></span>' +
+          '<span class="etat' + (valide ? " ok" : "") + '">' +
+          (valide ? "Chapitre validé" : "À réviser") +
+          '<span class="pastilles">' +
+          A_VALIDER.map(function (p) {
+            return '<span class="pastille' + (e[p] ? " on" : "") + '" title="' + p + '"></span>';
+          }).join("") +
+          '</span></span>';
+        carte.addEventListener("click", function () { vueChapitre(c.id, "cours"); });
+        bloc.appendChild(carte);
+      });
+      app.appendChild(bloc);
+    });
+
+    var aide = el("section", "aide-install");
+    aide.innerHTML =
+      "<h3>Installer l'appli sur ton téléphone</h3>" +
+      "<p><b>Android (Chrome)</b> : touche le menu ⋮ en haut à droite, puis « Ajouter à l'écran d'accueil ».</p>" +
+      "<p><b>iPhone (Safari)</b> : touche le bouton Partager en bas, puis « Sur l'écran d'accueil ».</p>" +
+      "<p>Une fois installée, l'appli s'ouvre comme une application normale et fonctionne sans connexion.</p>";
+    app.appendChild(aide);
+    majJauge();
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- chapitre ---------- */
+  function vueChapitre(chapId, ongletId) {
+    var c = chapitre(chapId);
+    if (!c) return vueAccueil();
+    var t = theme(c.theme);
+    document.documentElement.style.setProperty("--theme", t.couleur);
+    app.innerHTML = "";
+
+    var barre = el("div", "sous-barre");
+    var ligne = el("div", "ligne-retour");
+    var retour = el("button", "nav-btn", "← Chapitres");
+    retour.type = "button";
+    retour.addEventListener("click", function () { vueAccueil(); });
+    ligne.appendChild(retour);
+    ligne.appendChild(el("span", "chap-mini", c.titre));
+    barre.appendChild(ligne);
+
+    var ongs = el("div", "onglets");
+    ongs.setAttribute("role", "tablist");
+    ONGLETS.forEach(function (o) {
+      var b = el("button", "tab-btn", o.nom);
+      b.type = "button";
+      b.setAttribute("role", "tab");
+      b.setAttribute("data-onglet", o.id);
+      b.setAttribute("aria-selected", o.id === ongletId ? "true" : "false");
+      b.addEventListener("click", function () { vueChapitre(chapId, o.id); });
+      ongs.appendChild(b);
+    });
+    barre.appendChild(ongs);
+    app.appendChild(barre);
+
+    var panneau = el("div", "panneau");
+    panneau.id = "panneau";
+    app.appendChild(panneau);
+
+    if (ongletId === "cours") rendreCours(panneau, c);
+    else if (ongletId === "cas") rendreCas(panneau, c);
+    else if (ongletId === "qcm") rendreQuiz(panneau, c, "qcm");
+    else if (ongletId === "vf") rendreQuiz(panneau, c, "vf");
+    else rendreFlash(panneau, c);
+
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- onglet cours ---------- */
+  function rendreCours(zone, c) {
+    zone.appendChild(el("div", "intro", c.cours.intro));
+    c.cours.sections.forEach(function (s) {
+      var b = el("section", "bloc");
+      b.innerHTML = "<h2>" + s.titre + "</h2>" +
+        '<div class="illus">' + s.svg + (s.legende ? '<p class="legende">' + s.legende + "</p>" : "") + "</div>" +
+        s.html;
+      zone.appendChild(b);
+    });
+    var r = el("section", "retenir");
+    r.innerHTML = "<h3>À retenir</h3><ol>" +
+      c.cours.retenir.map(function (p) { return "<li>" + p + "</li>"; }).join("") + "</ol>";
+    zone.appendChild(r);
+  }
+
+  /* ---------- onglet cas BAC ---------- */
+  function rendreCas(zone, c) {
+    var tete = el("section", "bloc");
+    tete.innerHTML = "<h2>" + c.cas.org + "</h2>" +
+      '<div class="illus">' + c.cas.svg + "</div>" +
+      "<p>" + c.cas.contexte + "</p>";
+    zone.appendChild(tete);
+
+    c.cas.docs.forEach(function (d) {
+      var b = el("section", "doc-bloc");
+      b.innerHTML = '<div class="doc-titre">' + d.titre + '</div><div class="doc-corps">' + d.html + "</div>";
+      zone.appendChild(b);
+    });
+
+    var qz = el("section", "bloc");
+    var total = c.cas.questions.reduce(function (s, q) { return s + q.points; }, 0);
+    qz.innerHTML = "<h2>Questions (" + total + " points)</h2>";
+    c.cas.questions.forEach(function (q, i) {
+      var bloc = el("div", "q-cas");
+      bloc.innerHTML =
+        '<span class="bareme">' + q.points + " pt" + (q.points > 1 ? "s" : "") + "</span>" +
+        '<p><span class="q-num">Question ' + (i + 1) + ".</span> " + q.enonce + "</p>";
+      var btn = el("button", "corr-btn", "Afficher la correction");
+      btn.type = "button";
+      var corr = el("div", "corr", q.corr);
+      btn.addEventListener("click", function () {
+        var ouverte = corr.classList.toggle("ouverte");
+        btn.textContent = ouverte ? "Masquer la correction" : "Afficher la correction";
+      });
+      bloc.appendChild(btn);
+      bloc.appendChild(corr);
+      qz.appendChild(bloc);
+    });
+    zone.appendChild(qz);
+  }
+
+  /* ---------- onglets QCM et Vrai/Faux ---------- */
+  function questionsDe(c, type) {
+    if (type === "qcm") {
+      return c.qcm.map(function (q) {
+        return { texte: q.q, props: q.props, bonne: q.bonne, expl: q.expl };
+      });
+    }
+    return c.vf.map(function (q) {
+      return {
+        texte: q.aff,
+        props: ["Vrai", "Faux"],
+        bonne: q.rep ? 0 : 1,
+        expl: q.expl,
+        vf: true
+      };
+    });
+  }
+
+  function rendreQuiz(zone, c, type) {
+    var qs = questionsDe(c, type);
+    var choix = etatRep(c.id, type);
+
+    var intro = el("div", "intro",
+      type === "qcm"
+        ? "Six questions, une seule bonne réponse par question. L'explication s'affiche dès que tu as répondu."
+        : "Cinq affirmations. Indique si chacune est vraie ou fausse, la correction apparaît aussitôt.");
+    zone.appendChild(intro);
+
+    qs.forEach(function (q, i) {
+      var bloc = el("section", "q-bloc");
+      bloc.setAttribute("data-index", String(i));
+      bloc.setAttribute("data-type", type);
+      bloc.setAttribute("data-chap", c.id);
+      bloc.innerHTML = '<div class="q-entete">Question ' + (i + 1) + " / " + qs.length + "</div>" +
+        '<p class="q-texte">' + q.texte + "</p>";
+
+      var conteneur = q.vf ? el("div", "vf-ligne") : document.createDocumentFragment();
+      q.props.forEach(function (p, j) {
+        var b = el("button", "rep-btn");
+        b.type = "button";
+        b.setAttribute("data-rep", String(j));
+        b.innerHTML = q.vf ? "<b>" + p + "</b>" : '<span class="lettre">' + LETTRES[j] + ".</span> " + p;
+        b.addEventListener("click", function () { repondre(b, c, type, i, q); });
+        conteneur.appendChild(b);
+      });
+      bloc.appendChild(conteneur);
+
+      var expl = el("div", "expl");
+      expl.setAttribute("data-role", "expl");
+      bloc.appendChild(expl);
+      zone.appendChild(bloc);
+
+      if (choix[i] !== undefined) corriger(bloc, q, choix[i]);
+    });
+
+    var score = el("section", "score-bloc");
+    score.id = "score";
+    score.classList.add("cache");
+    zone.appendChild(score);
+    majScore(c, type);
+  }
+
+  /* applique la correction DANS le bloc de la question uniquement */
+  function corriger(bloc, q, choisi) {
+    var boutons = bloc.querySelectorAll(".rep-btn");
+    for (var k = 0; k < boutons.length; k++) {
+      var b = boutons[k];
+      var idx = parseInt(b.getAttribute("data-rep"), 10);
+      b.disabled = true;
+      b.classList.remove("bonne", "mauvaise");
+      if (idx === q.bonne) b.classList.add("bonne");
+      else if (idx === choisi) b.classList.add("mauvaise");
+    }
+    var expl = bloc.querySelector('[data-role="expl"]');
+    if (expl) {
+      var juste = choisi === q.bonne;
+      expl.innerHTML = (juste ? '<b class="ok">Bonne réponse.</b> ' : '<b class="ko">Réponse incorrecte.</b> ') + q.expl;
+      expl.classList.add("ouverte");
+    }
+  }
+
+  function repondre(btn, c, type, index, q) {
+    var bloc = btn.closest(".q-bloc");
+    if (!bloc) return;
+    var choix = etatRep(c.id, type);
+    if (choix[index] !== undefined) return;
+    choix[index] = parseInt(btn.getAttribute("data-rep"), 10);
+    corriger(bloc, q, choix[index]);
+    majScore(c, type);
+  }
+
+  function majScore(c, type) {
+    var qs = questionsDe(c, type);
+    var choix = etatRep(c.id, type);
+    var repondues = 0, justes = 0;
+    qs.forEach(function (q, i) {
+      if (choix[i] !== undefined) {
+        repondues++;
+        if (choix[i] === q.bonne) justes++;
+      }
+    });
+    var zone = document.getElementById("score");
+    if (zone) {
+      if (repondues === qs.length) {
+        zone.classList.remove("cache");
+        var msg = justes === qs.length ? "Sans faute, bravo."
+          : justes >= Math.ceil(qs.length * 0.6) ? "Bon niveau, relis les points manqués."
+          : "Reprends le cours puis refais la série.";
+        zone.innerHTML = '<span class="chiffre">' + justes + " / " + qs.length + "</span>" +
+          '<span class="msg">' + msg + "</span>";
+        var rejouer = el("button", "nav-btn", "Recommencer");
+        rejouer.type = "button";
+        rejouer.style.color = "#16697A";
+        rejouer.addEventListener("click", function () {
+          ETAT[c.id][type] = {};
+          vueChapitre(c.id, type);
+        });
+        zone.appendChild(rejouer);
+      } else {
+        zone.classList.add("cache");
+        zone.innerHTML = "";
+      }
+    }
+    if (repondues === qs.length) {
+      marquerFait(c.id, type);
+      majJauge();
+    }
+    return { repondues: repondues, justes: justes, total: qs.length };
+  }
+
+  /* ---------- onglet flashcards ---------- */
+  function rendreFlash(zone, c) {
+    zone.appendChild(el("div", "intro",
+      "Touche une carte pour la retourner. Les six cartes retournées valident cette partie."));
+    var retournees = etatRep(c.id, "flash");
+    var grille = el("div", "flash-grille");
+    c.flash.forEach(function (f, i) {
+      var carte = el("button", "flash");
+      carte.type = "button";
+      carte.setAttribute("data-index", String(i));
+      carte.innerHTML =
+        '<span class="flash-in">' +
+        '<span class="flash-face flash-av"><span class="mot">' + f.n + "</span>" +
+        '<span class="aide">toucher pour voir</span></span>' +
+        '<span class="flash-face flash-ar">' + f.d + "</span></span>";
+      if (retournees[i]) carte.classList.add("retournee");
+      carte.addEventListener("click", function () {
+        carte.classList.toggle("retournee");
+        retournees[i] = true;
+        if (Object.keys(retournees).length === c.flash.length) {
+          marquerFait(c.id, "flash");
+          majJauge();
+        }
+      });
+      grille.appendChild(carte);
+    });
+    zone.appendChild(grille);
+  }
+
+  /* ---------- remise à zéro ---------- */
+  var raz = document.getElementById("razBtn");
+  if (raz) {
+    var attente = null;
+    var libelle = raz.textContent;
+    raz.addEventListener("click", function () {
+      if (!attente) {
+        raz.textContent = "Confirmer l'effacement ?";
+        attente = window.setTimeout(function () {
+          attente = null;
+          raz.textContent = libelle;
+        }, 6000);
+        return;
+      }
+      window.clearTimeout(attente);
+      attente = null;
+      raz.textContent = libelle;
+      PROG = {};
+      ETAT = {};
+      ecrireProg();
+      vueAccueil();
+    });
+  }
+
+  /* ---------- démarrage ---------- */
+  lireProg();
+  vueAccueil();
+
+  /* exposé pour les tests automatiques */
+  window.APP = {
+    THEMES: THEMES, CHAPITRES: CHAPITRES,
+    vueAccueil: vueAccueil, vueChapitre: vueChapitre,
+    questionsDe: questionsDe, majScore: majScore,
+    etatRep: etatRep, progression: function () { return PROG; },
+    reinit: function () { PROG = {}; ETAT = {}; ecrireProg(); }
+  };
+
+  /* service worker */
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    });
+  }
+})();
+</script>
+</body>
+</html>
